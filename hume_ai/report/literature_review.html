@@ -1,0 +1,1006 @@
+<title>Vocalysis Literature Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column of research dossier cards, with an index table up front and a synthesis before the detail. */
+:root {
+  --paper: #f6f8fa;
+  --surface: #ffffff;
+  --ink: #15212c;
+  --muted: #576573;
+  --rule: #d6dee6;
+  --accent: #1d5c7a;
+  --accent-soft: #e4eff4;
+  --full: #2d7a4e;
+  --partial: #3d6aa8;
+  --abstract: #946400;
+  --missing: #a23c3c;
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-body: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f161d; --surface: #16202a; --ink: #e3e9ee; --muted: #9aa8b5; --rule: #2a3742;
+    --accent: #7fbad6; --accent-soft: #1a2d38; --full: #6cc192; --partial: #8db2e8; --abstract: #e0b356; --missing: #e58b8b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f161d; --surface: #16202a; --ink: #e3e9ee; --muted: #9aa8b5; --rule: #2a3742;
+  --accent: #7fbad6; --accent-soft: #1a2d38; --full: #6cc192; --partial: #8db2e8; --abstract: #e0b356; --missing: #e58b8b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 15.5px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+}
+.wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.65rem; }
+h3 { font-size: 1.2rem; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.08rem; color: var(--muted); max-width: 66ch; }
+header.top { display: flex; flex-direction: column; gap: 14px; border-bottom: 1px solid var(--rule); padding-bottom: 28px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 28px; font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); }
+.meta b { color: var(--ink); font-weight: 500; }
+section { display: flex; flex-direction: column; gap: 20px; }
+.section-head { display: flex; flex-direction: column; gap: 6px; }
+.section-head p { color: var(--muted); max-width: 66ch; }
+
+/* access pills */
+.pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+.pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.pill.full { color: var(--full); }
+.pill.partial { color: var(--partial); }
+.pill.abstract { color: var(--abstract); }
+.pill.missing { color: var(--missing); }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+.legend span.desc { color: var(--muted); font-size: 0.85rem; }
+.legend div { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 170px; }
+
+/* synthesis */
+.takeaways { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.take { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.take h3 { font-size: 1.05rem; }
+.take p { font-size: 0.92rem; }
+.take .src { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+.take .change { font-size: 0.88rem; color: var(--accent); font-weight: 500; }
+
+/* index table */
+.table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; min-width: 640px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+tr:last-child td { border-bottom: none; }
+td.num { font-family: var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.file { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); word-break: break-all; }
+tr.group td { background: var(--accent-soft); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); padding-block: 6px; }
+
+/* toc */
+nav.toc ol { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+nav.toc { font-size: 0.95rem; }
+
+/* paper cards */
+.group-title { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 2px solid var(--ink); }
+.group-title p { color: var(--muted); font-size: 0.92rem; }
+article.paper { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 16px; }
+.paper header { display: flex; flex-direction: column; gap: 6px; }
+.paper .idline { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; }
+.paper .idline .no { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); font-weight: 500; }
+.paper .cite { font-size: 0.86rem; color: var(--muted); }
+.paper dl { margin: 0; display: grid; grid-template-columns: 9.5rem 1fr; gap: 10px 18px; }
+.paper dt { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.paper dd { margin: 0; min-width: 0; }
+.paper dd ul { margin: 0; padding-left: 1.1em; display: grid; gap: 3px; }
+.paper .num { font-variant-numeric: tabular-nums; }
+.relevance { background: var(--accent-soft); border-radius: 4px; padding: 12px 14px; font-size: 0.93rem; display: flex; flex-direction: column; gap: 4px; }
+.relevance .eyebrow { color: var(--accent); }
+.note { font-size: 0.85rem; color: var(--muted); font-style: italic; }
+@media (max-width: 600px) {
+  .paper dl { grid-template-columns: 1fr; gap: 2px; }
+  .paper dd { margin-bottom: 10px; }
+  article.paper { padding: 18px 16px; }
+}
+.download-list { display: grid; gap: 6px; font-size: 0.9rem; padding-left: 1.2em; margin: 0; }
+.download-list code { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 20px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap">
+
+<header class="top">
+  <span class="eyebrow">Vocalysis · Research dossier · December 2026</span>
+  <h1>Vocalysis Literature Review</h1>
+  <p class="lede">Detailed summaries of the 24 publications on Hume AI's research page, plus the 12 voice-biomarker papers from the earlier background reading. Each summary covers the aim, data, method, key findings and limitations, and ends with what it means for the Vocalysis pipeline.</p>
+  <div class="meta">
+    <span>Prepared by <b>Nikitha</b></span>
+    <span>For <b>Bharath, Rohan</b></span>
+    <span>Papers <b>36</b> (24 Hume AI + 12 background)</span>
+    <span>Folder <b>research_papers/</b></span>
+  </div>
+</header>
+
+<section>
+  <div class="section-head">
+    <span class="eyebrow">How to read this</span>
+    <h2>Source access</h2>
+    <p>Several papers sit behind publisher paywalls. Each summary is labelled with how much of the paper it is based on. Numbers come only from the text that was read; nothing is filled in from memory.</p>
+  </div>
+  <div class="legend">
+    <div><span class="pill full">Full text</span><span class="desc">Whole paper read.</span></div>
+    <div><span class="pill partial">Partial text</span><span class="desc">Abstract, introduction, methods and most results read.</span></div>
+    <div><span class="pill abstract">Abstract only</span><span class="desc">Paywalled. Summary limited to the published abstract.</span></div>
+    <div><span class="pill missing">Not retrieved</span><span class="desc">No text available. Needs manual download.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <span class="eyebrow">Synthesis</span>
+    <h2>Six findings that change the pipeline</h2>
+    <p>Across both reading sets, six findings recur. Each one leads to a specific change planned for January to March 2027.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take">
+      <h3>Emotion is high-dimensional</h3>
+      <p>People reliably distinguish 24 to 28 emotion categories in voice, face and self-report. Valence and arousal, or the "basic six", explain only about 28–30% of the variance.</p>
+      <span class="src">H1, H2, H11, H12, H16, H20</span>
+      <span class="change">Change: report many emotion dimensions with intensities, not one label.</span>
+    </div>
+    <div class="take">
+      <h3>Vocal bursts carry meaning</h3>
+      <p>Sighs, laughs, cries and gasps convey 24 distinct meanings, largely preserved across cultures (79% across five countries, including India).</p>
+      <span class="src">H1, H3, H4, H5, H13</span>
+      <span class="change">Change: replace the vocal-burst placeholder with a real detector.</span>
+    </div>
+    <div class="take">
+      <h3>Culture changes intensity, not meaning</h3>
+      <p>Expressions mean similar things across cultures but differ in how strongly they are shown. Voice features for depression also differ partly by language.</p>
+      <span class="src">H2, H3, H18, H24, B08, B09</span>
+      <span class="change">Change: normalise every signal against the user's own baseline, and validate on Indian speakers.</span>
+    </div>
+    <div class="take">
+      <h3>Track symptoms over time</h3>
+      <p>Clinicians gain little from an automated diagnosis. Voice alone could not separate depression from bipolar disorder (AUC 0.5). Repeated sampling raised the risk ratio from 1.53 to 2.00.</p>
+      <span class="src">B02, B06, B07</span>
+      <span class="change">Change: report symptom-level signals, keep the bipolar abstain rule, and aggregate across sessions.</span>
+    </div>
+    <div class="take">
+      <h3>Fusion helps, but generalises poorly</h3>
+      <p>Audio plus text fusion gave the best stress-arousal score, but many models lost most of their accuracy from validation to test data. Audio beat video in every conversation task.</p>
+      <span class="src">H6, H8, H9, B04</span>
+      <span class="change">Change: build a withheld, real-world Indian evaluation set before choosing models.</span>
+    </div>
+    <div class="take">
+      <h3>Small models and short windows work</h3>
+      <p>2-second windows keep 96% of full-context accuracy. Distilled models at 1–15% of the size keep 90–96% of the accuracy, and FRILL runs 32× faster on a phone.</p>
+      <span class="src">B10, B11, B12</span>
+      <span class="change">Change: use windowed scoring and lighter models for the latency milestone.</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <span class="eyebrow">Index</span>
+    <h2>All 36 papers</h2>
+    <p>H numbers follow the order of the Hume AI publications annex. B numbers are the background papers. The file column gives the PDF's name in <code>research_papers/</code>; papers marked "download manually" are listed at the end.</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>No.</th><th>Paper</th><th>Year</th><th>Access</th><th>File</th></tr></thead>
+      <tbody>
+        <tr class="group"><td colspan="5">A · Voice, vocal bursts and prosody</td></tr>
+        <tr><td class="num">H1</td><td><a href="#h1">Mapping 24 emotions conveyed by brief human vocalization</a></td><td class="num">2019</td><td><span class="pill partial">Partial</span></td><td class="file">hume_ai/01_Cowen2019_24_emotions_vocal_bursts.pdf</td></tr>
+        <tr><td class="num">H2</td><td><a href="#h2">The primacy of categories in the recognition of 12 emotions in speech prosody across two cultures</a></td><td class="num">2019</td><td><span class="pill partial">Partial</span></td><td class="file">hume_ai/02_Cowen2019_12_emotions_speech_prosody.pdf</td></tr>
+        <tr><td class="num">H3</td><td><a href="#h3">Deep learning reveals what vocal bursts express in different cultures</a></td><td class="num">2023</td><td><span class="pill abstract">Abstract</span></td><td class="file">download manually</td></tr>
+        <tr><td class="num">H4</td><td><a href="#h4">The ICML 2022 Expressive Vocalizations Workshop and Competition</a></td><td class="num">2022</td><td><span class="pill partial">Partial</span></td><td class="file">hume_ai/04_Baird2022_ICML_ExVo.pdf</td></tr>
+        <tr><td class="num">H5</td><td><a href="#h5">The ACII 2022 Affective Vocal Bursts Workshop &amp; Competition</a></td><td class="num">2022</td><td><span class="pill full">Full</span></td><td class="file">hume_ai/05_Baird2022_ACII_A-VB.pdf</td></tr>
+        <tr><td class="num">H6</td><td><a href="#h6">RW-Voice-EQ Bench: A Real World Benchmark for Evaluating Voice AI Systems</a></td><td class="num">2026</td><td><span class="pill partial">Partial</span></td><td class="file">hume_ai/06_Ayllon2026_RW-Voice-EQ_Bench.pdf</td></tr>
+        <tr><td class="num">H7</td><td><a href="#h7">TADA: Speech Modeling via Text-Acoustic Dual Alignment</a></td><td class="num">2026</td><td><span class="pill full">Full</span></td><td class="file">hume_ai/07_Dang2026_TADA.pdf</td></tr>
+        <tr class="group"><td colspan="5">B · Multimodal and conversational affect</td></tr>
+        <tr><td class="num">H8</td><td><a href="#h8">The MuSe 2022 Multimodal Sentiment Analysis Challenge</a></td><td class="num">2022</td><td><span class="pill full">Full</span></td><td class="file">hume_ai/08_Christ2022_MuSe2022.pdf</td></tr>
+        <tr><td class="num">H9</td><td><a href="#h9">The 2026 ACII Dyadic Conversations (DaiKon) Workshop &amp; Challenge</a></td><td class="num">2026</td><td><span class="pill full">Full</span></td><td class="file">hume_ai/09_Tzirakis2026_DaiKon.pdf</td></tr>
+        <tr><td class="num">H10</td><td><a href="#h10">GoEmotions: A Dataset of Fine-Grained Emotions</a></td><td class="num">2020</td><td><span class="pill partial">Partial</span></td><td class="file">hume_ai/10_Demszky2020_GoEmotions.pdf</td></tr>
+        <tr class="group"><td colspan="5">C · Emotion taxonomy and theory</td></tr>
+        <tr><td class="num">H11</td><td><a href="#h11">Self-report captures 27 distinct categories of emotion bridged by continuous gradients</a></td><td class="num">2017</td><td><span class="pill partial">Partial</span></td><td class="file">hume_ai/11_Cowen2017_27_emotion_categories.pdf</td></tr>
+        <tr><td class="num">H12</td><td><a href="#h12">Mapping the passions: Toward a high-dimensional taxonomy of emotion</a></td><td class="num">2019</td><td><span class="pill partial">Partial</span></td><td class="file">hume_ai/12_Cowen2019_Mapping_the_passions.pdf</td></tr>
+        <tr><td class="num">H13</td><td><a href="#h13">Emotional expression: Advances in basic emotion theory</a></td><td class="num">2019</td><td><span class="pill partial">Partial</span></td><td class="file">hume_ai/13_Keltner2019_Basic_emotion_theory.pdf</td></tr>
+        <tr><td class="num">H14</td><td><a href="#h14">Semantic Space Theory: Data-Driven Insights Into Basic Emotions</a></td><td class="num">2023</td><td><span class="pill missing">Not retrieved</span></td><td class="file">download manually</td></tr>
+        <tr><td class="num">H15</td><td><a href="#h15">How emotions, relationships, and culture constitute each other</a></td><td class="num">2022</td><td><span class="pill abstract">Abstract</span></td><td class="file">download manually</td></tr>
+        <tr><td class="num">H16</td><td><a href="#h16">The neural representation of visually evoked emotion is high-dimensional</a></td><td class="num">2020</td><td><span class="pill abstract">Abstract</span></td><td class="file">hume_ai/16_Horikawa2020_Neural_emotion.pdf</td></tr>
+        <tr><td class="num">H17</td><td><a href="#h17">What music makes us feel: At least 13 dimensions</a></td><td class="num">2020</td><td><span class="pill abstract">Abstract</span></td><td class="file">hume_ai/17_Cowen2020_Music_13_dimensions.pdf</td></tr>
+        <tr class="group"><td colspan="5">D · Cross-cultural validity and bias</td></tr>
+        <tr><td class="num">H18</td><td><a href="#h18">How emotion is experienced and expressed in multiple cultures</a></td><td class="num">2024</td><td><span class="pill partial">Partial</span></td><td class="file">hume_ai/18_Cowen2024_Emotion_multiple_cultures.pdf</td></tr>
+        <tr><td class="num">H19</td><td><a href="#h19">Intersectionality in emotion signaling and recognition</a></td><td class="num">2022</td><td><span class="pill abstract">Abstract</span></td><td class="file">download manually</td></tr>
+        <tr class="group"><td colspan="5">E · Facial expression (background)</td></tr>
+        <tr><td class="num">H20</td><td><a href="#h20">What the face displays: Mapping 28 emotions conveyed by naturalistic expression</a></td><td class="num">2020</td><td><span class="pill abstract">Abstract</span></td><td class="file">hume_ai/20_Cowen2020_28_emotions_face.pdf</td></tr>
+        <tr><td class="num">H21</td><td><a href="#h21">Sixteen facial expressions occur in similar contexts worldwide</a></td><td class="num">2021</td><td><span class="pill abstract">Abstract</span></td><td class="file">download manually</td></tr>
+        <tr><td class="num">H22</td><td><a href="#h22">Universal facial expressions uncovered in art of the ancient Americas</a></td><td class="num">2020</td><td><span class="pill abstract">Abstract</span></td><td class="file">hume_ai/22_Cowen2020_Ancient_Americas_art.pdf</td></tr>
+        <tr><td class="num">H23</td><td><a href="#h23">Facial movements have over twenty dimensions of perceived meaning</a></td><td class="num">2021</td><td><span class="pill partial">Partial</span></td><td class="file">hume_ai/23_Cowen2021_Facial_movements_20_dimensions.pdf</td></tr>
+        <tr><td class="num">H24</td><td><a href="#h24">Deep learning reveals what facial expressions mean to people in different cultures</a></td><td class="num">2024</td><td><span class="pill abstract">Abstract</span></td><td class="file">hume_ai/24_Brooks2024_Facial_expressions_cultures.pdf</td></tr>
+        <tr class="group"><td colspan="5">F · Voice biomarkers for health (background reading)</td></tr>
+        <tr><td class="num">B01</td><td><a href="#b01">Voice for Health: The Use of Vocal Biomarkers from Research to Clinical Practice</a></td><td class="num">2021</td><td><span class="pill partial">Partial</span></td><td class="file">voice_biomarkers_background/B01_Fagherazzi2021_Voice_for_Health.pdf</td></tr>
+        <tr><td class="num">B02</td><td><a href="#b02">Why Voice Biomarkers of Psychiatric Disorders are not used in Clinical Practice?</a></td><td class="num">2024</td><td><span class="pill partial">Partial</span></td><td class="file">voice_biomarkers_background/B02_Martin2024_Why_voice_biomarkers_not_used.pdf</td></tr>
+        <tr><td class="num">B03</td><td><a href="#b03">Guess What We Can Hear: Novel Voice Biomarkers for the Remote Detection of Disease</a></td><td class="num">2023</td><td><span class="pill partial">Partial</span></td><td class="file">voice_biomarkers_background/B03_Sara2023_Guess_what_we_can_hear.pdf</td></tr>
+        <tr><td class="num">B04</td><td><a href="#b04">Automated assessment of psychiatric disorders using speech: A systematic review</a></td><td class="num">2020</td><td><span class="pill partial">Partial</span></td><td class="file">voice_biomarkers_background/B04_Low2020_Psychiatric_speech_systematic_review.pdf</td></tr>
+        <tr><td class="num">B05</td><td><a href="#b05">Listening to the Mind: Integrating Vocal Biomarkers into Digital Health</a></td><td class="num">2025</td><td><span class="pill partial">Partial</span></td><td class="file">voice_biomarkers_background/B05_Rodrigo2025_Listening_to_the_mind.pdf</td></tr>
+        <tr><td class="num">B06</td><td><a href="#b06">Vocal biomarkers in distinguishing depression from bipolar disorder, schizophrenia and controls</a></td><td class="num">2023</td><td><span class="pill partial">Partial</span></td><td class="file">voice_biomarkers_background/B06_Pan2023_Depression_vs_bipolar_schizophrenia.pdf</td></tr>
+        <tr><td class="num">B07</td><td><a href="#b07">Validating mental fitness vocal biomarkers in a psychiatric population</a></td><td class="num">2024</td><td><span class="pill partial">Partial</span></td><td class="file">voice_biomarkers_background/B07_Larsen2024_Mental_fitness_vocal_biomarker.pdf</td></tr>
+        <tr><td class="num">B08</td><td><a href="#b08">Cross-Cultural Identification of Acoustic Voice Features for Depression</a></td><td class="num">2025</td><td><span class="pill partial">Partial</span></td><td class="file">voice_biomarkers_background/B08_Le2025_Cross_cultural_depression_features.pdf</td></tr>
+        <tr><td class="num">B09</td><td><a href="#b09">Voice Biomarker Analysis and Severity Classification of Dysarthric Speech in a Multilingual Context</a></td><td class="num">2024</td><td><span class="pill partial">Partial</span></td><td class="file">voice_biomarkers_background/B09_Yeo2024_Multilingual_dysarthria_thesis.pdf</td></tr>
+        <tr><td class="num">B10</td><td><a href="#b10">Universal Paralinguistic Speech Representations Using Self-Supervised Conformers</a></td><td class="num">2021</td><td><span class="pill partial">Partial</span></td><td class="file">voice_biomarkers_background/B10_Shor2021_CAP12_paralinguistic_conformers.pdf</td></tr>
+        <tr><td class="num">B11</td><td><a href="#b11">TRILLsson: Distilled Universal Paralinguistic Speech Representations</a></td><td class="num">2022</td><td><span class="pill partial">Partial</span></td><td class="file">voice_biomarkers_background/B11_Shor2022_TRILLsson.pdf</td></tr>
+        <tr><td class="num">B12</td><td><a href="#b12">FRILL: A Non-Semantic Speech Embedding for Mobile Devices</a></td><td class="num">2021</td><td><span class="pill partial">Partial</span></td><td class="file">voice_biomarkers_background/B12_Peplinski2021_FRILL.pdf</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ A. VOICE ============ -->
+<section>
+  <div class="group-title">
+    <span class="eyebrow">Part 1 · Hume AI publications</span>
+    <h2>A. Voice, vocal bursts and prosody</h2>
+    <p>The core group for Vocalysis: what the voice conveys beyond words, and how well machines can read it.</p>
+  </div>
+
+  <article class="paper" id="h1">
+    <header>
+      <div class="idline"><span class="no">H1</span><span class="pill partial">Partial text</span></div>
+      <h3>Mapping 24 emotions conveyed by brief human vocalization</h3>
+      <p class="cite">Cowen, Elfenbein, Laukka &amp; Keltner · American Psychologist 74(6), 698–712 · 2019 · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6586540/">PMC6586540</a></p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>How many emotions can listeners recognise in vocal bursts (sighs, laughs, screams and similar sounds)? Do categories or broad appraisals such as valence and arousal organise recognition? Are the boundaries between categories sharp or gradual?</dd>
+      <dt>Data</dt><dd class="num">Study 1: 2,032 vocal bursts from 56 speakers (26 female, aged 18–35) in the USA, India, Kenya and Singapore, judged by 1,017 US raters, 9–12 judgments per burst. Study 2: 48 bursts taken from YouTube.</dd>
+      <dt>Method</dt><dd>Forced choice among 30 emotion categories, nine-point ratings on 13 affective scales, and free response. Analysed with canonical correlation analysis, non-negative matrix factorisation and cross-validated regression.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>Vocal bursts convey at least <b>24 distinct dimensions</b> of emotional meaning.</li>
+        <li class="num">26 of 30 categories were recognised above chance; 77% of bursts were reliably labelled; mean agreement was 47.7%.</li>
+        <li>Categories explained the affective scales far better than the scales explained the categories.</li>
+        <li>Categories are joined by smooth gradients (for example, awe blends into surprise) rather than separated by sharp boundaries.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Bursts were performed in a lab rather than spontaneous; raters were US English speakers only; Study 2 was small.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>The basis for the planned vocal-burst detector. The recordings included Indian speakers, and the paper shows sighs and cries carry distinct, recognisable meaning that the current pipeline ignores.</div>
+  </article>
+
+  <article class="paper" id="h2">
+    <header>
+      <div class="idline"><span class="no">H2</span><span class="pill partial">Partial text</span></div>
+      <h3>The primacy of categories in the recognition of 12 emotions in speech prosody across two cultures</h3>
+      <p class="cite">Cowen, Laukka, Elfenbein, Liu &amp; Keltner · Nature Human Behaviour 3(4), 369–382 · 2019 · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6687085/">PMC6687085</a></p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>In tone of voice (prosody), are emotion categories or broad affective features better preserved across cultures? How many emotion dimensions do the two cultures share?</dd>
+      <dt>Data</dt><dd class="num">VENEC corpus: 2,519 speech samples from 100 actors in five English-speaking cultures (USA, India, Australia, Kenya, Singapore), 18 target emotions. Raters in the USA and India gave 1,270,736 judgments.</dd>
+      <dt>Method</dt><dd>30-category forced choice and 23 affective features on nine-point scales. Cross-cultural agreement measured as signal correlations corrected for explainable variance; principal preserved components analysis for dimensionality.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li class="num">Categories were better preserved across the two cultures than affective scales (0.80 vs 0.59, p = .041).</li>
+        <li class="num">Anger was the most consistent category (r = .94); valence (r = .67) and arousal (r = .39) were less consistent.</li>
+        <li class="num">22 categories were recognised significantly (25% agreement against 14% chance), and about 12 shared dimensions emerged.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Acted speech; only English-speaking cultures; smaller Indian rater sample; not shown to hold across languages.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>The most directly relevant study for an Indian product: it compares US and Indian listeners. It argues for emotion-category outputs over valence and arousal alone, and supports the per-window prosody scoring planned for March.</div>
+  </article>
+
+  <article class="paper" id="h3">
+    <header>
+      <div class="idline"><span class="no">H3</span><span class="pill abstract">Abstract only</span></div>
+      <h3>Deep learning reveals what vocal bursts express in different cultures</h3>
+      <p class="cite">Brooks, Tzirakis, Baird et al. · Nature Human Behaviour 7, 240–250 · 2023 · DOI 10.1038/s41562-022-01489-2</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Use large-scale data collection and deep learning to map which meanings of vocal bursts are shared across cultures and which are culture-specific.</dd>
+      <dt>Data</dt><dd class="num">4,031 participants in China, India, South Africa, the USA and Venezuela, working from 2,756 seed recordings.</dd>
+      <dt>Method</dt><dd>Participants imitated vocal bursts and rated their meaning. A deep neural network learned culture-specific meanings while ignoring speaker identity and context.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>The network found <b>24 acoustic dimensions</b> with distinct emotional meanings.</li>
+        <li class="num">Meanings were 79% preserved across the five countries and three languages.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Not stated in the abstract.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>India was one of the five countries. A vocal-burst model can transfer to Indian users, but the 21% that differs means we must validate on our own data before relying on it.</div>
+  </article>
+
+  <article class="paper" id="h4">
+    <header>
+      <div class="idline"><span class="no">H4</span><span class="pill partial">Partial text</span></div>
+      <h3>The ICML 2022 Expressive Vocalizations Workshop and Competition: Recognizing, generating, and personalizing vocal bursts</h3>
+      <p class="cite">Baird, Tzirakis, Gidel, Jiralerspong, Muller, Mathewson, Schuller, Cambria, Keltner &amp; Cowen · ICML 2022 workshop · <a href="https://arxiv.org/abs/2205.01780">arXiv 2205.01780</a></p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Launch the ExVo competition with three tracks (recognition, generation and personalisation of vocal bursts) and publish baselines.</dd>
+      <dt>Data</dt><dd class="num">HUME-VB dataset: 59,201 recordings (36 h 47 min) from 1,702 speakers aged 20–39, recorded at home in the USA, China, South Africa and Venezuela. Each burst is rated for the intensity of 10 emotions by about 85 raters on average.</dd>
+      <dt>Method</dt><dd>MultiTask track: predict emotion, age and country from ComParE, eGeMAPS, bag-of-audio-words and DeepSpectrum features. Generate track: a GAN on mel spectrograms. FewShot track: a CNN plus LSTM fine-tuned on two samples per speaker. Metrics: CCC, UAR, MAE and FID.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li class="num">MultiTask test score 0.335 with ComParE features.</li>
+        <li class="num">Country identification reached UAR 0.51 against a chance level of 0.25; age error was 4.01 years.</li>
+        <li class="num">Personalising to a speaker from just two samples gave CCC 0.444.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Some emotions (Triumph) have few samples; the generator was trained on US data only; no Indian speakers.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>HUME-VB is the main candidate dataset for training our vocal-burst detector, so its licence is part of the January milestone. The FewShot result supports per-user personalisation, which matches our per-user baseline design.</div>
+  </article>
+
+  <article class="paper" id="h5">
+    <header>
+      <div class="idline"><span class="no">H5</span><span class="pill full">Full text</span></div>
+      <h3>The ACII 2022 Affective Vocal Bursts Workshop &amp; Competition</h3>
+      <p class="cite">Baird, Tzirakis, Batliner, Brooks, Keltner, Gregory, Cowen &amp; Schuller · ACII 2022 · <a href="https://arxiv.org/abs/2207.03572">arXiv 2207.03572</a></p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Set four affective vocal-burst tasks on the HUME-VB data and publish baselines.</dd>
+      <dt>Data</dt><dd class="num">HUME-VB (about 59,200 bursts, 1,702 speakers, four countries, 10 emotion intensities).</dd>
+      <dt>Method</dt><dd>Four tasks: 10-emotion intensity regression (High), arousal and valence (Two), 40 culture-specific targets (Culture), and 8-class burst type (Type). Baselines: a feature network on ComParE (6,373 features) or eGeMAPS (88 features), and the End2You CNN plus LSTM. Metrics: CCC and UAR.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li class="num">10-emotion intensity: test CCC 0.5687.</li>
+        <li class="num">Valence was easier than arousal (CCC 0.5701 vs 0.4468).</li>
+        <li class="num">Culture-specific task: CCC 0.4401, lowest for Venezuela and China.</li>
+        <li class="num">Burst type: UAR 0.4172 against 0.125 chance; gasps were the most confused.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Few samples for some cultures; class imbalance.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Uses eGeMAPS, the same 88 features our pipeline already extracts, so we can test a burst detector cheaply first. The numbers give a realistic target for our own detector.</div>
+  </article>
+
+  <article class="paper" id="h6">
+    <header>
+      <div class="idline"><span class="no">H6</span><span class="pill partial">Partial text</span></div>
+      <h3>RW-Voice-EQ Bench: A Real World Benchmark for Evaluating Voice AI Systems</h3>
+      <p class="cite">Ayllon, Baird, Brooks et al. (Hume AI) · arXiv preprint · July 2026 · <a href="https://arxiv.org/abs/2607.14846">arXiv 2607.14846</a></p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Evaluate voice AI on real-world speech across text-to-speech, speech-to-speech, speech understanding and speech-recognition robustness, and report a profile of scores rather than one number.</dd>
+      <dt>Data</dt><dd class="num">785,679 human ratings of text-to-speech and 48,053 of speech-to-speech, from native English speakers in the USA, UK and Canada. The speech-recognition track covers about 40 models on roughly 17 hours of English audio.</dd>
+      <dt>Method</dt><dd>Blinded human Likert ratings for generation; automatic scoring against references for understanding and recognition (word error rate); mixed-effects z-scored composites.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li class="num">Speech-language-model judges agreed with humans at r = 0.47 when the text carried emotional cues, but only r = 0.25 without them.</li>
+        <li class="num">11 speech-recognition models showed signs of over-fitting to a public benchmark (VoxPopuli).</li>
+        <li>Systems that look equal on one score differ sharply across dimensions.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>English only; raters from three countries; the authors work at Hume AI, which built parts of the evaluation.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Public benchmark scores can mislead. Model choices in the February benchmark will use our own withheld Indian test set, and results will be reported as a profile per stage.</div>
+  </article>
+
+  <article class="paper" id="h7">
+    <header>
+      <div class="idline"><span class="no">H7</span><span class="pill full">Full text</span></div>
+      <h3>TADA: A Generative Framework for Speech Modeling via Text-Acoustic Dual Alignment</h3>
+      <p class="cite">Dang, Rao, Gupta, Gagne, Tzirakis, Baird, Clapa, Chin &amp; Cowen · arXiv preprint · February 2026 · <a href="https://arxiv.org/abs/2602.23068">arXiv 2602.23068</a></p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Build a speech language model that pairs one acoustic vector with each text token, so it generates speech efficiently without the "hallucinated" words common in text-to-speech.</dd>
+      <dt>Data</dt><dd class="num">About 270k hours of English and 635k hours of speech in seven other languages; evaluated on SeedTTS-Eval, LibriTTS and EARS.</dd>
+      <dt>Method</dt><dd>Forced alignment of speech to text, a VAE audio codec at 2–3 frames per second, a Llama 3.2 (1B/3B) generator with a flow-matching head.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li class="num">Zero hallucinations on the test set, against 17–41 for other leading systems.</li>
+        <li class="num">Real-time factor 0.09, with speech quality close to much heavier codecs.</li>
+        <li>Keeps the text model's language ability while adding speech.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Speaker drift on long outputs; perceived quality trails some baselines.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Not used in the pipeline, but a warning: synthetic voices are getting much harder to detect. This supports keeping the anti-spoof (liveness) gate fail-closed and re-testing it against new speech generators.</div>
+  </article>
+</section>
+
+<!-- ============ B. MULTIMODAL ============ -->
+<section>
+  <div class="group-title">
+    <span class="eyebrow">Part 1 · Hume AI publications</span>
+    <h2>B. Multimodal and conversational affect</h2>
+    <p>How voice combines with text and video, and how affect plays out in real conversations.</p>
+  </div>
+
+  <article class="paper" id="h8">
+    <header>
+      <div class="idline"><span class="no">H8</span><span class="pill full">Full text</span></div>
+      <h3>The MuSe 2022 Multimodal Sentiment Analysis Challenge: Humor, Emotional Reactions, and Stress</h3>
+      <p class="cite">Christ, Amiriparian, Baird, Tzirakis et al. · ACM Multimedia 2022 workshop · <a href="https://arxiv.org/abs/2207.05691">arXiv 2207.05691</a></p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Release three datasets with features and baselines for humour detection, emotional-reaction recognition, and stress (valence and arousal) prediction, to encourage multimodal fusion research.</dd>
+      <dt>Data</dt><dd class="num">Passau-SFCH (football press conferences, 11 h); Hume-Reaction (2,222 people in the USA and South Africa, over 70 h); Ulm-TSST (69 people in a stress-inducing interview, about 6 h).</dd>
+      <dt>Method</dt><dd>Audio features (eGeMAPS, DeepSpectrum), video features (facial action units, VGGFace2), text features (BERT); LSTM models with early or late fusion. Metrics: AUC, Pearson correlation, CCC.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li class="num">Stress valence was predicted best from audio alone (DeepSpectrum, CCC 0.4931).</li>
+        <li class="num">Stress arousal was predicted best by fusing audio and text (CCC 0.4761).</li>
+        <li class="num">Large drops from validation to test, for example facial arousal 0.5191 to 0.0785.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Many models failed to generalise; fusion was tested with one configuration per task.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>The stress task (TSST) is the closest public analogue to our anxiety signal. Audio-plus-text fusion helping arousal supports our fusion stage, and the generalisation gap is why we need a withheld test set.</div>
+  </article>
+
+  <article class="paper" id="h9">
+    <header>
+      <div class="idline"><span class="no">H9</span><span class="pill full">Full text</span></div>
+      <h3>The 2026 ACII Dyadic Conversations (DaiKon) Workshop &amp; Challenge</h3>
+      <p class="cite">Tzirakis, Baird, Brooks et al. · ACII 2026 · <a href="https://arxiv.org/abs/2605.02672">arXiv 2605.02672</a></p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Provide a benchmark for affect in two-person conversations, with three tasks: how one speaker's emotion influences the other, turn-taking, and rapport over time.</dd>
+      <dt>Data</dt><dd class="num">Hume-DaiKon: 945 sessions, 743.4 hours, 1,890 participants, in English, Spanish, Polish, Dutch and German.</dd>
+      <dt>Method</dt><dd>Shared features from the Whisper-small encoder (audio) and FaceNet (video); simple two-layer network baselines. Rapport labels were generated by a large language model.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>Audio beat video in every task.</li>
+        <li class="num">Rapport from audio: CCC 0.68; turn-taking from audio: macro-F1 0.66 (random about 0.50).</li>
+        <li>Simply concatenating audio and video did not beat audio alone.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Simple baselines; language imbalance; rapport labels are not human ratings.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Whisper encoder features carry affect. We already run Whisper for transcription, so we can reuse its encoder at no extra cost. Sessions with a therapist will also need speaker separation before scoring.</div>
+  </article>
+
+  <article class="paper" id="h10">
+    <header>
+      <div class="idline"><span class="no">H10</span><span class="pill partial">Partial text</span></div>
+      <h3>GoEmotions: A Dataset of Fine-Grained Emotions</h3>
+      <p class="cite">Demszky, Movshovitz-Attias, Ko, Cowen, Nemade &amp; Ravi · ACL 2020, 4040–4054 · <a href="https://aclanthology.org/2020.acl-main.372/">ACL Anthology</a></p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Build a large text-emotion dataset with a fine-grained label set that can serve many downstream tasks.</dd>
+      <dt>Data</dt><dd class="num">58,000 English Reddit comments labelled with 27 emotion categories or Neutral.</dd>
+      <dt>Method</dt><dd>Manual annotation, quality checked with principal preserved component analysis; transfer-learning tests on other emotion benchmarks; a fine-tuned BERT baseline.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li class="num">The BERT baseline reached an average F1 of 0.46 across the 27 categories, leaving room for improvement.</li>
+        <li>The data transferred well to other domains and emotion taxonomies.</li>
+        <li>The annotators were all native English speakers from India.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Reddit user-base biases; English only; not representative of global diversity.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>The model for replacing our coarse positive/neutral/negative sentiment with fine-grained text emotion. We still need a multilingual equivalent for Hindi and code-switched transcripts.</div>
+  </article>
+</section>
+
+<!-- ============ C. TAXONOMY ============ -->
+<section>
+  <div class="group-title">
+    <span class="eyebrow">Part 1 · Hume AI publications</span>
+    <h2>C. Emotion taxonomy and theory</h2>
+    <p>The theory behind Hume's output categories: how many emotions exist and how they relate to each other.</p>
+  </div>
+
+  <article class="paper" id="h11">
+    <header>
+      <div class="idline"><span class="no">H11</span><span class="pill partial">Partial text</span></div>
+      <h3>Self-report captures 27 distinct categories of emotion bridged by continuous gradients</h3>
+      <p class="cite">Cowen &amp; Keltner · PNAS 114(38), E7900–E7909 · 2017 · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5617253/">PMC5617253</a></p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>How many distinct kinds of emotional experience do people report? Are they discrete clusters or continuous gradients, and do categories or dimensions explain them better?</dd>
+      <dt>Data</dt><dd class="num">853 US participants watched 2,185 short videos, giving 324,066 judgments.</dd>
+      <dt>Method</dt><dd>Category ratings, free response and 14 affective scales; split-half canonical correlation analysis; rotated PCA; t-SNE maps.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>Reported experience spans <b>27 distinct categories</b>.</li>
+        <li class="num">Affective dimensions explained at most 61% of the category variance; categories explained 78% of the dimensions.</li>
+        <li>Categories form gradients, for example anxiety to fear to horror.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Self-report is not a direct readout of experience; US English sample only.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Supports reporting several emotion dimensions instead of one label. The anxiety-to-fear gradient fits continuous anxiety scoring better than fixed severity buckets.</div>
+  </article>
+
+  <article class="paper" id="h12">
+    <header>
+      <div class="idline"><span class="no">H12</span><span class="pill partial">Partial text</span></div>
+      <h3>Mapping the passions: Toward a high-dimensional taxonomy of emotional experience and expression</h3>
+      <p class="cite">Cowen, Sauter, Tracy &amp; Keltner · Psychological Science in the Public Interest 20(1), 69–90 · 2019 · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6675572/">PMC6675572</a></p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Review argument that the "basic six" emotions and the valence-arousal model capture too little, and propose a high-dimensional taxonomy built from data.</dd>
+      <dt>Data</dt><dd>Review of the authors' studies on video-evoked experience, vocal bursts, facial and bodily expression, prosody, and emotion words.</dd>
+      <dt>Method</dt><dd>Narrative review built on a "semantic space" framework with three properties: dimensionality, distribution and conceptualisation.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li class="num">The basic six explain only 28.0% (face) and 30.2% (experience) of the systematic variance; valence and arousal explain 28.5% and 29.1%.</li>
+        <li>At least 27 kinds of experience are needed, and that is a lower bound.</li>
+        <li class="num">Across five cultures, about 50% of expressive behaviour is shared and 25% is culture-specific.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>No new data; the count of 27 is a lower bound.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Our current emotion model outputs 9 classes. This paper is the main reason for moving to a richer multi-dimension output.</div>
+  </article>
+
+  <article class="paper" id="h13">
+    <header>
+      <div class="idline"><span class="no">H13</span><span class="pill partial">Partial text</span></div>
+      <h3>Emotional expression: Advances in basic emotion theory</h3>
+      <p class="cite">Keltner, Sauter, Tracy &amp; Cowen · Journal of Nonverbal Behavior 43(2), 133–160 · 2019 · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6687086/">PMC6687086</a></p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Review recent work on emotional expression within basic emotion theory, across face, body, voice, vocal bursts, touch and physiology.</dd>
+      <dt>Data</dt><dd class="num">Review. Cited evidence includes over 5,500 coded expressions across five cultures (China, India, Japan, Korea, USA).</dd>
+      <dt>Method</dt><dd>Organised by modality, and by encoding, production and recognition paradigms.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>Upwards of 20 emotions are signalled through multimodal, dynamic patterns.</li>
+        <li class="num">Listeners matched vocal bursts to 16 emotions 79% of the time, against about 70% accuracy for five emotions in prosody.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Forced-choice designs may inflate recognition; the link between felt emotion and facial movement is weaker than assumed.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Vocal bursts are recognised more accurately than prosody, so they are worth detecting alongside our prosody features.</div>
+  </article>
+
+  <article class="paper" id="h14">
+    <header>
+      <div class="idline"><span class="no">H14</span><span class="pill missing">Not retrieved</span></div>
+      <h3>Semantic Space Theory: Data-Driven Insights Into Basic Emotions</h3>
+      <p class="cite">Keltner, Brooks &amp; Cowen · Current Directions in Psychological Science · 2023 · DOI 10.1177/09637214221150511</p>
+    </header>
+    <p class="note">The publisher blocked access and no open copy was found, so this paper has no summary yet. Download it manually and add the summary. From its title, it is a short overview of the semantic-space approach described in H12.</p>
+  </article>
+
+  <article class="paper" id="h15">
+    <header>
+      <div class="idline"><span class="no">H15</span><span class="pill abstract">Abstract only</span></div>
+      <h3>How emotions, relationships, and culture constitute each other: Advances in social functionalist theory</h3>
+      <p class="cite">Keltner, Sauter, Tracy, Wetchler &amp; Cowen · Cognition and Emotion 36(3), 388–401 · 2022 · DOI 10.1080/02699931.2022.2047009</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Extend social functionalist theory: emotions, relationships and culture shape one another.</dd>
+      <dt>Data</dt><dd>Theoretical paper; no participants.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>Emotions serve six relational needs: security, commitment, status, trust, fairness and belonging.</li>
+        <li>Four principles link emotion to experience, cognition, expression and cultural archiving.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Not stated in the abstract. A published commentary argues it gives too little weight to cultural context.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Background. Emotion depends on social context, so session metadata (who the user is talking to, and about what) should be recorded alongside scores.</div>
+  </article>
+
+  <article class="paper" id="h16">
+    <header>
+      <div class="idline"><span class="no">H16</span><span class="pill abstract">Abstract only</span></div>
+      <h3>The neural representation of visually evoked emotion is high-dimensional, categorical, and distributed across transmodal brain regions</h3>
+      <p class="cite">Horikawa, Cowen, Keltner &amp; Kamitani · iScience 23(5), 101060 · 2020 · DOI 10.1016/j.isci.2020.101060</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Find how the brain represents the wide range of emotions evoked by video.</dd>
+      <dt>Data</dt><dd>fMRI responses to the same 2,185 videos used in H11.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>Dozens of emotions could be decoded from brain activity across many regions.</li>
+        <li>Emotion categories predicted brain responses better than valence or arousal.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Not stated in the abstract.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Biological support for using emotion categories, not just valence and arousal.</div>
+  </article>
+
+  <article class="paper" id="h17">
+    <header>
+      <div class="idline"><span class="no">H17</span><span class="pill abstract">Abstract only</span></div>
+      <h3>What music makes us feel: At least 13 dimensions organize subjective experiences associated with music across different cultures</h3>
+      <p class="cite">Cowen, Fang, Sauter &amp; Keltner · PNAS 117(4), 1924–1934 · 2020 · DOI 10.1073/pnas.1910704117</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Map the feelings evoked by Western and Chinese music, and test whether the structure holds across cultures.</dd>
+      <dt>Data</dt><dd class="num">1,591 US and 1,258 Chinese participants; 2,168 music samples.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>13 distinct kinds of feeling were found in both cultures.</li>
+        <li>Specific feelings such as "triumphant" were better preserved across cultures than valence and arousal.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Not stated in the abstract.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Background only. Our quality gate rejects music; this paper shows why background music could bias emotion scores if it slips through.</div>
+  </article>
+</section>
+
+<!-- ============ D. CROSS-CULTURAL ============ -->
+<section>
+  <div class="group-title">
+    <span class="eyebrow">Part 1 · Hume AI publications</span>
+    <h2>D. Cross-cultural validity and bias</h2>
+    <p>Whether emotion models built mostly on Western data can be trusted for other groups.</p>
+  </div>
+
+  <article class="paper" id="h18">
+    <header>
+      <div class="idline"><span class="no">H18</span><span class="pill partial">Partial text</span></div>
+      <h3>How emotion is experienced and expressed in multiple cultures: a large-scale experiment across North America, Europe, and Japan</h3>
+      <p class="cite">Cowen, Brooks, Prasad et al. · Frontiers in Psychology 15, 1350631 · 2024 · <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1350631/full">Frontiers</a></p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>How many dimensions of emotional experience are shared across cultures, how well facial expressions predict them, and whether cultural differences are about meaning or about how strongly emotion is shown.</dd>
+      <dt>Data</dt><dd class="num">45,231 facial reactions to 2,185 videos; 1,332 English-speaking participants (mainly the USA and UK) and 61 Japanese participants.</dd>
+      <dt>Method</dt><dd>Self-reports on 34 categories plus valence and arousal; principal preserved components analysis across languages; a deep network measuring facial expression.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>21 dimensions of experience were shared across the two languages.</li>
+        <li>Facial expressions predicted at least 12 of those dimensions.</li>
+        <li>Many expressions differed in intensity between Japan and the West but represented similar experiences.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Large individual differences; English categories; face only; participants were asked to react expressively.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>The strongest case for per-user normalisation: the same feeling can be shown more or less strongly by different groups. Comparing each user with their own baseline avoids mislabelling a quieter speaking style as low mood.</div>
+  </article>
+
+  <article class="paper" id="h19">
+    <header>
+      <div class="idline"><span class="no">H19</span><span class="pill abstract">Abstract only</span></div>
+      <h3>Intersectionality in emotion signaling and recognition: The influence of gender, ethnicity, and social class</h3>
+      <p class="cite">Monroy, Cowen &amp; Keltner · Emotion 22(8), 1980–1988 · 2022 · DOI 10.1037/emo0001082</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Test how gender, ethnicity and social class affect how people show and recognise 34 emotional states through full-body expression.</dd>
+      <dt>Data</dt><dd class="num">155 Asian, Latinx and European American expressers; 22,174 ratings.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>Up to 29 full-body expressions were recognised.</li>
+        <li>Gender and ethnicity did not affect signalling or recognition.</li>
+        <li>People from lower social classes were more reliable at both showing and judging emotion.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Not stated in the abstract.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Our planned bias audit should report accuracy by socioeconomic background as well as by gender and language.</div>
+  </article>
+</section>
+
+<!-- ============ E. FACE ============ -->
+<section>
+  <div class="group-title">
+    <span class="eyebrow">Part 1 · Hume AI publications</span>
+    <h2>E. Facial expression</h2>
+    <p>Vocalysis is audio-only, so these are background. Their methods and lessons carry over to voice.</p>
+  </div>
+
+  <article class="paper" id="h20">
+    <header>
+      <div class="idline"><span class="no">H20</span><span class="pill abstract">Abstract only</span></div>
+      <h3>What the face displays: Mapping 28 emotions conveyed by naturalistic expression</h3>
+      <p class="cite">Cowen &amp; Keltner · American Psychologist 75(3), 349–364 · 2020 · DOI 10.1037/amp0000488</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Map the emotions recognised in natural facial and bodily expressions.</dd>
+      <dt>Data</dt><dd class="num">1,794 participants (940 female, aged 18–76) judged 1,500 photographs.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>Face and body reliably signal at least 28 emotion categories.</li>
+        <li>Categories organised recognition more than appraisals did, and were joined by smooth gradients.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Not stated in the abstract.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Defines the 28-category taxonomy Hume uses across modalities. A shared label set would let a future video channel fuse cleanly with voice.</div>
+  </article>
+
+  <article class="paper" id="h21">
+    <header>
+      <div class="idline"><span class="no">H21</span><span class="pill abstract">Abstract only</span></div>
+      <h3>Sixteen facial expressions occur in similar contexts worldwide</h3>
+      <p class="cite">Cowen, Keltner, Schroff, Jou, Adam &amp; Prasad · Nature 589, 251–257 · 2021 · DOI 10.1038/s41586-020-3037-7</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Test whether specific facial expressions occur in the same social contexts across cultures, using machine learning on real-world video.</dd>
+      <dt>Data</dt><dd class="num">About 6 million videos from 144 countries.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li class="num">Each of 16 expressions had distinct context associations, 70% preserved across 12 world regions.</li>
+        <li>Regions differed in how often expressions occurred, matching which contexts were common there.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Not stated in the abstract.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Context drives expression frequency. Recording conditions and session context should be logged with every score.</div>
+  </article>
+
+  <article class="paper" id="h22">
+    <header>
+      <div class="idline"><span class="no">H22</span><span class="pill abstract">Abstract only</span></div>
+      <h3>Universal facial expressions uncovered in art of the ancient Americas: A computational approach</h3>
+      <p class="cite">Cowen &amp; Keltner · Science Advances 6(34), eabb1005 · 2020 · DOI 10.1126/sciadv.abb1005</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Test universality using art from cultures that had no contact with the West.</dd>
+      <dt>Data</dt><dd class="num">63 sculptures from the ancient Americas.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>At least five expressions appear in the contexts Westerners would predict: pain in torture, strain in heavy lifting, anger in combat, elation in social touch, and sadness in defeat.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Not stated in the abstract.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Background on universality. It supports some core signals transferring across cultures, but not every one.</div>
+  </article>
+
+  <article class="paper" id="h23">
+    <header>
+      <div class="idline"><span class="no">H23</span><span class="pill partial">Partial text</span></div>
+      <h3>Facial movements have over twenty dimensions of perceived meaning that are only partially captured with traditional methods</h3>
+      <p class="cite">Cowen, Manokara, Fang, Sauter, Brooks &amp; Keltner · PsyArXiv preprint · 2021 · DOI 10.31234/osf.io/hc93t</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Test whether the Facial Action Coding System (FACS), the standard hand-coded scheme, captures what people perceive in facial expressions.</dd>
+      <dt>Data</dt><dd class="num">1,456 expressions, each coded by two FACS experts (r = .84). Observers rated emotions (N = 666), appraisals (N = 1,116), authenticity (N = 121) and free response (N = 193).</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>At least 20 patterns of facial muscle movement carry distinct meanings.</li>
+        <li class="num">FACS captured no more than 50% of the reliable variance in perceived emotion.</li>
+        <li>A 28-emotion taxonomy described expressions better than FACS codes.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>The anatomical basis of these expressions still needs work.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>A direct parallel for voice: eGeMAPS is a hand-designed feature set, as FACS is for the face. It probably also misses much of the signal, so we should pair it with learned embeddings (emotion2vec, TRILLsson, the Whisper encoder).</div>
+  </article>
+
+  <article class="paper" id="h24">
+    <header>
+      <div class="idline"><span class="no">H24</span><span class="pill abstract">Abstract only</span></div>
+      <h3>Deep learning reveals what facial expressions mean to people in different cultures</h3>
+      <p class="cite">Brooks, Kim, Opara et al. · iScience 27(3), 109175 · 2024 · DOI 10.1016/j.isci.2024.109175</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Map what facial expressions mean to people in six countries, using large-scale data and machine learning.</dd>
+      <dt>Data</dt><dd class="num">5,833 participants in six countries, 4,659 natural images, 423,193 participant-made expressions.</dd>
+      <dt>Method</dt><dd>Participants imitated expressions and rated them on 48 emotions and mental states in their own language; a deep network learned culture-specific meanings.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>28 distinct dimensions of facial expression; 21 showed strong evidence of being universal.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Not stated in the abstract.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>The imitation method (participants copy a sample, then rate it in their own language) is a practical way to collect labelled Indian-language voice data for our evaluation set.</div>
+  </article>
+</section>
+
+<!-- ============ F. BACKGROUND ============ -->
+<section>
+  <div class="group-title">
+    <span class="eyebrow">Part 2 · Background reading (May–August 2026)</span>
+    <h2>F. Voice biomarkers for health</h2>
+    <p>Clinical and technical papers read while designing the original pipeline. They cover how voice biomarkers are used in mental health, and the speech models the pipeline is built on.</p>
+  </div>
+
+  <article class="paper" id="b01">
+    <header>
+      <div class="idline"><span class="no">B01</span><span class="pill partial">Partial text</span></div>
+      <h3>Voice for Health: The Use of Vocal Biomarkers from Research to Clinical Practice</h3>
+      <p class="cite">Fagherazzi, Fischer, Ismael &amp; Despotovic · Digital Biomarkers 5, 78–88 · 2021 · DOI 10.1159/000515346</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Review how voice is used for health: diagnosis, risk prediction and remote monitoring, from the research, patient and clinician points of view.</dd>
+      <dt>Data</dt><dd>Narrative review.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>Diseases of the heart, lungs, brain, muscles and vocal folds can all change the voice, which makes voice a broad health signal.</li>
+        <li>Vocal biomarkers will be used for remote tracking and patient phenotyping.</li>
+        <li>The field must move from a technology-led approach to a health-led one, with studies and high-value datasets that prove clinical benefit.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Review; no new data.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Framing for the proposal: our validation needs clinical outcomes, not just model accuracy.</div>
+  </article>
+
+  <article class="paper" id="b02">
+    <header>
+      <div class="idline"><span class="no">B02</span><span class="pill partial">Partial text</span></div>
+      <h3>Why Voice Biomarkers of Psychiatric Disorders are not used in Clinical Practice? Deconstructing the Myth of the Need for Objective Diagnoses</h3>
+      <p class="cite">Martin &amp; Rouas · LREC-COLING 2024, 17603–17613 · 2024 · hal-04679802</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Explain why no psychiatric voice biomarker is used in clinical practice despite years of research, drawing on the epistemology and sociology of psychiatry.</dd>
+      <dt>Data</dt><dd>Position paper.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>Estimating a diagnosis, the main task in the literature, is of little interest to clinicians or patients.</li>
+        <li>Diagnosis is not central to clinical practice, so automating it may not improve screening or care.</li>
+        <li>The authors propose estimating symptoms and signs instead, which works across diagnoses and fits current clinical practice.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Argument rather than experiment.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>One of the most important papers for product direction. Alongside depression and anxiety scores, the report should show symptom-level signals that a clinician can act on, such as flat affect, slowed speech and low energy.</div>
+  </article>
+
+  <article class="paper" id="b03">
+    <header>
+      <div class="idline"><span class="no">B03</span><span class="pill partial">Partial text</span></div>
+      <h3>Guess What We Can Hear: Novel Voice Biomarkers for the Remote Detection of Disease</h3>
+      <p class="cite">Sara, Orbelo, Maor, Lerman &amp; Lerman · Mayo Clinic Proceedings 98(9), 1353–1375 · 2023</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Review how voice biomarkers can support telemedicine, the mechanisms linking voice to disease, and how a voice biomarker is developed.</dd>
+      <dt>Data</dt><dd>Literature review of PubMed and Google Scholar studies from 1980 onward across cardiovascular, neurological, psychiatric and infectious disease.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>Proposes a classification system for voice biomarkers by how speech is recorded and analysed.</li>
+        <li>Outlines the development process: recording, storage, acoustic and linguistic feature extraction, and model training.</li>
+        <li>Voice biomarkers need large prospective trials in diverse populations and strong privacy protection before clinical use.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Review; English-language studies only.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Its development checklist matches our pipeline stages. Its call for diverse populations supports building an Indian evaluation set.</div>
+  </article>
+
+  <article class="paper" id="b04">
+    <header>
+      <div class="idline"><span class="no">B04</span><span class="pill partial">Partial text</span></div>
+      <h3>Automated assessment of psychiatric disorders using speech: A systematic review</h3>
+      <p class="cite">Low, Bentley &amp; Ghosh · Laryngoscope Investigative Otolaryngology · 2020</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>The first systematic review of speech-based automated assessment across a broad range of psychiatric disorders.</dd>
+      <dt>Data</dt><dd class="num">PRISMA review: 1,395 studies screened, 127 included, covering 10 years of DSM-5 disorders.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>Most studies were on depression, schizophrenia and bipolar disorder; fewer on PTSD, anxiety and eating disorders.</li>
+        <li class="num">63% built machine-learning models; 37% only tested hypotheses.</li>
+        <li>Gives guidelines on data collection, avoiding confounds, privacy, speech tasks, and reproducibility.</li>
+        <li>Shared datasets and competitions (AVEC, DAIC) drove progress but risk over-fitting to those datasets.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Covers studies to 2020 only.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Its guideline list is a ready-made checklist for our evaluation-set design. Anxiety is under-studied, so our anxiety signal needs especially careful validation.</div>
+  </article>
+
+  <article class="paper" id="b05">
+    <header>
+      <div class="idline"><span class="no">B05</span><span class="pill partial">Partial text</span></div>
+      <h3>Listening to the Mind: Integrating Vocal Biomarkers into Digital Health</h3>
+      <p class="cite">Rodrigo &amp; Duñabeitia · Brain Sciences 15, 762 · 2025 · DOI 10.3390/brainsci15070762</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Argue for integrating vocal biomarkers into digital health to detect and monitor cognitive decline and emotional disturbance.</dd>
+      <dt>Data</dt><dd>Perspective article.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>Pitch, jitter, shimmer and speech rate are feasible markers of cognitive and emotional state.</li>
+        <li>Proposes simple singing tasks as a way to collect vocal biomarkers.</li>
+        <li>Calls for standardised, reproducible methods and cross-cultural validation.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>No new data.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>The features it names are already in our eGeMAPS set. Its call for standardised tasks supports fixing a recording protocol (prompt, length, setting) for the evaluation set.</div>
+  </article>
+
+  <article class="paper" id="b06">
+    <header>
+      <div class="idline"><span class="no">B06</span><span class="pill partial">Partial text</span></div>
+      <h3>Exploring the ability of vocal biomarkers in distinguishing depression from bipolar disorder, schizophrenia, and healthy controls</h3>
+      <p class="cite">Pan, Deng, Wang, Hang, Zhou &amp; Zhu · Frontiers in Psychiatry 14, 1079448 · 2023</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Test whether voice changes are specific to depression or shared with other disorders that affect mood.</dd>
+      <dt>Data</dt><dd class="num">106 people with depression, 32 with bipolar disorder, 20 with schizophrenia and 114 healthy controls, in China.</dd>
+      <dt>Method</dt><dd>i-vectors from MFCC features; ridge-regularised logistic regression with 5-fold cross-validation; seven classification tasks.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li class="num">Depression vs bipolar disorder: AUC 0.5, no better than chance.</li>
+        <li class="num">All other comparisons: AUC 0.75–0.92.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Small bipolar and schizophrenia groups; one language.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Directly confirms a design choice: a single session cannot tell depression from bipolar disorder. Our pipeline keeps the bipolar signal at "abstain" until a user has a multi-session baseline.</div>
+  </article>
+
+  <article class="paper" id="b07">
+    <header>
+      <div class="idline"><span class="no">B07</span><span class="pill partial">Partial text</span></div>
+      <h3>Validating the efficacy and value proposition of mental fitness vocal biomarkers in a psychiatric population: prospective cohort study</h3>
+      <p class="cite">Larsen, Murton, Song et al. (Sonde Health) · Frontiers in Psychiatry 15, 1342835 · 2024</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Validate a "Mental Fitness Vocal Biomarker" score from a smartphone voice-journalling app in a psychiatric outpatient population.</dd>
+      <dt>Data</dt><dd class="num">Prospective cohort of 104 psychiatric outpatients. Symptoms measured with the M3 Checklist (depression, anxiety, PTSD, bipolar).</dd>
+      <dt>Method</dt><dd>A score built from eight vocal features chosen from the literature, computed on 30-second voice samples.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li class="num">A single 30-second sample gave a risk ratio of 1.53 for elevated symptoms.</li>
+        <li class="num">Aggregating two weeks of samples raised it to 2.00.</li>
+        <li class="num">Users recording 5–6 times a week reached a risk ratio of 8.50.</li>
+        <li>Participants found the app easy to use and helpful.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>The company that makes the app ran the study; wide confidence intervals.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Strong evidence for repeated sampling: frequent check-ins work far better than a single session. This supports extending the per-user baseline to every signal and designing the product around regular check-ins.</div>
+  </article>
+
+  <article class="paper" id="b08">
+    <header>
+      <div class="idline"><span class="no">B08</span><span class="pill partial">Partial text</span></div>
+      <h3>Cross-Cultural Identification of Acoustic Voice Features for Depression: A Cross-Sectional Study of Vietnamese and Japanese Datasets</h3>
+      <p class="cite">Le, Nakamura, Higuchi, Vuu, Huynh &amp; Tokuno · Bioengineering 13, 33 · 2025</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Find acoustic depression features that hold across two languages and cultures.</dd>
+      <dt>Data</dt><dd class="num">251 participants: 123 Vietnamese (self-reported Beck Depression Inventory) and 128 Japanese (clinician-rated Hamilton scale).</dd>
+      <dt>Method</dt><dd>6,373 openSMILE features reduced to 12 by a multi-stage selection process.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>12 features, mostly spectral, cepstral (MFCC) and harmonics-to-noise ratio, worked across both cohorts.</li>
+        <li class="num">Combined AUC 0.934 (Japanese 0.993, Vietnamese 0.913).</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Different diagnostic tools and recording setups in each country; only 33 high-risk cases.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>An Asian cross-cultural study using the same openSMILE toolkit we use. Its feature-selection method is a template for finding depression features that work for Indian speakers.</div>
+  </article>
+
+  <article class="paper" id="b09">
+    <header>
+      <div class="idline"><span class="no">B09</span><span class="pill partial">Partial text</span></div>
+      <h3>Voice Biomarker Analysis and Automated Severity Classification of Dysarthric Speech in a Multilingual Context</h3>
+      <p class="cite">Yeo · PhD thesis, Seoul National University · 2024 · arXiv 2412.12111</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Build a dysarthria (motor speech disorder) severity classifier that works across English, Korean and Tamil.</dd>
+      <dt>Data</dt><dd>Dysarthric speech in English, Korean and Tamil.</dd>
+      <dt>Method</dt><dd>Paralinguistic features (phonation, articulation, prosody) plus phoneme-level pronunciation scores; clinically informed feature sets; XGBoost.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li>Some features are universal across languages and others are language-specific.</li>
+        <li>Combining both types beat models that use only universal features.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Dysarthria rather than mental health; three languages.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Includes Tamil, an Indian language. It shows one global feature set is not enough, so per-language calibration should be tested for Indian languages.</div>
+  </article>
+
+  <article class="paper" id="b10">
+    <header>
+      <div class="idline"><span class="no">B10</span><span class="pill partial">Partial text</span></div>
+      <h3>Universal Paralinguistic Speech Representations Using Self-Supervised Conformers (CAP12)</h3>
+      <p class="cite">Shor, Jansen, Han, Park &amp; Zhang (Verily, Google) · ICASSP 2022 · arXiv 2110.04621</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Build a state-of-the-art speech representation for non-verbal tasks such as emotion, mask detection and real-vs-synthetic speech.</dd>
+      <dt>Method</dt><dd>A 600M+ parameter Conformer trained with self-supervision; simple linear classifiers on time-averaged embeddings.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li class="num">New best results on 7 of 9 paralinguistic tasks using only linear models.</li>
+        <li class="num">2-second windows reach 96% of full-context performance on 7 of 9 tasks; even 500 ms windows beat earlier models.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>The model was not publicly released.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>The teacher model behind TRILLsson. The 2-second result shows our 15-second timeline windows could be shorter, which helps the real-time latency goal.</div>
+  </article>
+
+  <article class="paper" id="b11">
+    <header>
+      <div class="idline"><span class="no">B11</span><span class="pill partial">Partial text</span></div>
+      <h3>TRILLsson: Distilled Universal Paralinguistic Speech Representations</h3>
+      <p class="cite">Shor &amp; Venugopalan (Verily, Google) · Interspeech 2022 · <a href="https://tfhub.dev/s?q=trillsson">TF Hub</a></p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Release small public models that keep most of CAP12's accuracy.</dd>
+      <dt>Method</dt><dd>Knowledge distillation from CAP12 into ResNet, EfficientNet and Transformer students, using public data only; evaluated on the NOSS benchmark.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li class="num">The largest model is under 15% of CAP12's size (314 MB vs 2.2 GB) and keeps over 96% of its accuracy on 6 of 7 tasks, trained on 6.5% of the data.</li>
+        <li class="num">The smallest (22 MB) keeps over 90% on 6 of 7 tasks.</li>
+        <li>Outperforms open-source wav2vec 2.0 on 6 of 7 tasks.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Accuracy slightly below the teacher model.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>TRILLsson is already one of our two embedding backbones. The smaller variants are the first option if latency benchmarks show the embedding stage is too slow.</div>
+  </article>
+
+  <article class="paper" id="b12">
+    <header>
+      <div class="idline"><span class="no">B12</span><span class="pill partial">Partial text</span></div>
+      <h3>FRILL: A Non-Semantic Speech Embedding for Mobile Devices</h3>
+      <p class="cite">Peplinski, Shor, Joglekar, Garrison &amp; Patel (University of Washington, Google) · Interspeech 2021</p>
+    </header>
+    <dl>
+      <dt>Aim</dt><dd>Make a non-verbal speech embedding fast enough to run in real time on a phone.</dd>
+      <dt>Method</dt><dd>Knowledge distillation from TRILL with architectural changes; 144 models trained to map the speed-accuracy trade-off; evaluated on the NOSS benchmark.</dd>
+      <dt>Key findings</dt><dd><ul>
+        <li class="num">FRILL is 32× faster on a Pixel 1 phone and 40% of TRILL's size, with under 2% average accuracy loss.</li>
+        <li>Works for mobile health tasks such as detecting non-speech sounds and masked speech.</li>
+      </ul></dd>
+      <dt>Limitations</dt><dd>Older (2021) baseline than current models.</dd>
+    </dl>
+    <div class="relevance"><span class="eyebrow">For Vocalysis</span>Shows on-device processing is practical. On-device analysis improves both privacy and latency, which supports keeping end-user audio processing local.</div>
+  </article>
+</section>
+
+<section id="download">
+  <div class="section-head">
+    <span class="eyebrow">Appendix</span>
+    <h2>Papers to download manually</h2>
+    <p>These publishers block automated downloads. Open each link in a browser while signed in (or through the institution's library access) and save the PDF to <code>research_papers/hume_ai/</code> with the file name shown.</p>
+  </div>
+  <ol class="download-list">
+    <li>H3 · <a href="https://doi.org/10.1038/s41562-022-01489-2">10.1038/s41562-022-01489-2</a> · <code>03_Brooks2023_Vocal_bursts_cultures.pdf</code></li>
+    <li>H14 · <a href="https://doi.org/10.1177/09637214221150511">10.1177/09637214221150511</a> · <code>14_Keltner2023_Semantic_space_theory.pdf</code></li>
+    <li>H15 · <a href="https://doi.org/10.1080/02699931.2022.2047009">10.1080/02699931.2022.2047009</a> · <code>15_Keltner2022_Social_functionalist_theory.pdf</code></li>
+    <li>H19 · <a href="https://doi.org/10.1037/emo0001082">10.1037/emo0001082</a> · <code>19_Monroy2022_Intersectionality.pdf</code></li>
+    <li>H21 · <a href="https://doi.org/10.1038/s41586-020-3037-7">10.1038/s41586-020-3037-7</a> · <code>21_Cowen2021_16_facial_expressions_worldwide.pdf</code></li>
+  </ol>
+</section>
+
+<footer>
+  Source list: Hume AI publications page (hume.ai/publications), 24 entries, read 30 December 2026. Background papers: PDFs collected May–August 2026. Summaries marked Abstract only should be expanded once the full PDFs are downloaded.
+</footer>
+
+</div>
