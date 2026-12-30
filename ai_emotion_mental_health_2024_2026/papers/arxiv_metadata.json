@@ -1,0 +1,519 @@
+[
+ {
+  "id": "2605.21739",
+  "title": "AttuneBench: A Conversation-Based Benchmark for LLM Emotional Intelligence",
+  "authors": [
+   "Kate M. Lubrano",
+   "Faisal Sayed",
+   "Ankita Rathod",
+   " Akshansh",
+   "Craver Corbyn Thomas-Smith",
+   "Mark E. Whiting",
+   "Karina Nguyen"
+  ],
+  "published": "2026-05-20",
+  "abstract": "Emotional intelligence (EI), the ability to perceive, understand, and respond appropriately to others' emotional states, is central to human communication, and increasingly important to assess as LLMs assume conversational roles in everyday life. Existing EI benchmarks rely on synthetic prompts, single-turn cases, or third-party annotation. These approaches do not directly measure how models infer and respond to a participant's emotional state over the course of a real conversation. We introduce AttuneBench, a benchmark grounded in 200 genuine multi-turn human-model conversations in which participants conversed with anonymized LLMs and provided turn-by-turn annotations of their emotional state, the model's behavior, and their preferred responses. Across 11 evaluated models, we find that model rankings on emotion recognition, behavioral classification, preference prediction, and judged response quality are largely independent, indicating that emotionally intelligent behavior decomposes into separable capabilities. Preference alignment and response-quality judgments are substantially more model-discriminating than emotion-label accuracy. These results indicate that emotionally intelligent behavior requires predicting what kind of response a specific user wants in context, a distinction that aggregate scoring can obscure and that single-turn or synthetic formats cannot directly capture across turns. AttuneBench provides a framework for assessing each of these capabilities and for diagnosing model-specific strengths and failure modes in emotionally salient conversation."
+ },
+ {
+  "id": "2606.26901",
+  "title": "SamaVaani: Auditing and Debiasing Multilingual Clinical ASR for Indian Languages",
+  "authors": [
+   "Subham Kumar",
+   "Prakrithi Shivaprakash",
+   "Abhishek Manoharan",
+   "Astut Kurariya",
+   "Diptadhi Mukherjee",
+   "Prabhat Chand",
+   "Pratima Murthy",
+   "Koustav Rudra",
+   "Lekhansh Shukla",
+   "Animesh Mukherjee"
+  ],
+  "published": "2026-06-25",
+  "abstract": "Automatic Speech Recognition (ASR) is increasingly used to document clinical encounters, yet its reliability in multilingual and demographically diverse Indian healthcare context remains largely unknown. In this study, we first conduct the systematic audit of ASR performance on real-world psychiatric interview data spanning Kannada, Hindi and Indian English, comparing eight state-of-the-art models including IndicWhisper, WhisperLargeV3, Sarvam, GoogleS2T, Gemma3n, OmniLingual, Vaani, and Gemini. Our results reveal substantial variability across models and languages, with some systems performing competitively in Indian English but failing in regional speech. We further fine-tune two of the best performing opensource models, i.e., Gemma3n and OmniLingual, using various methods. With this, we uncover systematic performance gaps tied to speaker role and gender, raising concerns about equitable deployment in clinical settings, which are further mitigated by fairness-aware fine-tuning. To this end, we propose SamaVaani, a unified debiasing technique that simultaneously improves ASR performance and improves fairness across demographic groups."
+ },
+ {
+  "id": "2410.18908",
+  "title": "A Survey on Speech Large Language Models for Understanding",
+  "authors": [
+   "Jing Peng",
+   "Yucheng Wang",
+   "Bohan Li",
+   "Yiwei Guo",
+   "Hankun Wang",
+   "Yangui Fang",
+   "Yu Xi",
+   "Haoyu Li",
+   "Xu Li",
+   "Ke Zhang",
+   "Shuai Wang",
+   "Kai Yu"
+  ],
+  "published": "2024-10-24",
+  "abstract": "Speech understanding is essential for interpreting the diverse forms of information embedded in spoken language, including linguistic, paralinguistic, and non-linguistic cues that are vital for effective human-computer interaction. The rapid advancement of large language models (LLMs) has catalyzed the emergence of Speech Large Language Models (Speech LLMs), which marks a transformative shift toward general-purpose speech understanding systems. To further clarify and systematically delineate task objectives, in this paper, we formally define the concept of speech understanding and introduce a structured taxonomy encompassing its informational, functional, and format dimensions. Within this scope of definition, we present a comprehensive review of current Speech LLMs, analyzing their architectures through a three-stage abstraction: Modality Feature Extraction, Modality Information Fusion, and LLM Inference. In addition, we examine training strategies, discuss representative datasets, and review evaluation methodologies adopted in the field. Based on empirical analyses and experimental evidence, we identify two key challenges currently facing Speech LLMs: instruction sensitivity and degradation in semantic reasoning and propose concrete directions for addressing these issues. Through this systematic and detailed survey, we aim to offer a foundational reference for researchers and practitioners working toward more robust, generalizable, and human-aligned Speech LLMs."
+ },
+ {
+  "id": "2505.20109",
+  "title": "Language-Agnostic Suicidal Risk Detection Using Large Language Models",
+  "authors": [
+   "June-Woo Kim",
+   "Wonkyo Oh",
+   "Haram Yoon",
+   "Sung-Hoon Yoon",
+   "Dae-Jin Kim",
+   "Dong-Ho Lee",
+   "Sang-Yeol Lee",
+   "Chan-Mo Yang"
+  ],
+  "published": "2025-05-26",
+  "abstract": "Suicidal risk detection in adolescents is a critical challenge, yet existing methods rely on language-specific models, limiting scalability and generalization. This study introduces a novel language-agnostic framework for suicidal risk assessment with large language models (LLMs). We generate Chinese transcripts from speech using an ASR model and then employ LLMs with prompt-based queries to extract suicidal risk-related features from these transcripts. The extracted features are retained in both Chinese and English to enable cross-linguistic analysis and then used to fine-tune corresponding pretrained language models independently. Experimental results show that our method achieves performance comparable to direct fine-tuning with ASR results or to models trained solely on Chinese suicidal risk-related features, demonstrating its potential to overcome language constraints and improve the robustness of suicidal risk assessment."
+ },
+ {
+  "id": "2504.18412",
+  "title": "Expressing stigma and inappropriate responses prevents LLMs from safely replacing mental health providers",
+  "authors": [
+   "Jared Moore",
+   "Declan Grabb",
+   "William Agnew",
+   "Kevin Klyman",
+   "Stevie Chancellor",
+   "Desmond C. Ong",
+   "Nick Haber"
+  ],
+  "published": "2025-04-25",
+  "abstract": "Should a large language model (LLM) be used as a therapist? In this paper, we investigate the use of LLMs to *replace* mental health providers, a use case promoted in the tech startup and research space. We conduct a mapping review of therapy guides used by major medical institutions to identify crucial aspects of therapeutic relationships, such as the importance of a therapeutic alliance between therapist and client. We then assess the ability of LLMs to reproduce and adhere to these aspects of therapeutic relationships by conducting several experiments investigating the responses of current LLMs, such as `gpt-4o`. Contrary to best practices in the medical community, LLMs 1) express stigma toward those with mental health conditions and 2) respond inappropriately to certain common (and critical) conditions in naturalistic therapy settings -- e.g., LLMs encourage clients' delusional thinking, likely due to their sycophancy. This occurs even with larger and newer LLMs, indicating that current safety practices may not address these gaps. Furthermore, we note foundational and practical barriers to the adoption of LLMs as therapists, such as that a therapeutic alliance requires human characteristics (e.g., identity and stakes). For these reasons, we conclude that LLMs should not replace therapists, and we discuss alternative roles for LLMs in clinical therapy."
+ },
+ {
+  "id": "2502.11095",
+  "title": "A Survey of Large Language Models in Psychotherapy: Current Landscape and Future Directions",
+  "authors": [
+   "Hongbin Na",
+   "Yining Hua",
+   "Zimu Wang",
+   "Tao Shen",
+   "Beibei Yu",
+   "Lilin Wang",
+   "Wei Wang",
+   "John Torous",
+   "Ling Chen"
+  ],
+  "published": "2025-02-16",
+  "abstract": "Mental health is increasingly critical in contemporary healthcare, with psychotherapy demanding dynamic, context-sensitive interactions that traditional NLP methods struggle to capture. Large Language Models (LLMs) offer significant potential for addressing this gap due to their ability to handle extensive context and multi-turn reasoning. This review introduces a conceptual taxonomy dividing psychotherapy into interconnected stages--assessment, diagnosis, and treatment--to systematically examine LLM advancements and challenges. Our comprehensive analysis reveals imbalances in current research, such as a focus on common disorders, linguistic biases, fragmented methods, and limited theoretical integration. We identify critical challenges including capturing dynamic symptom fluctuations, overcoming linguistic and cultural biases, and ensuring diagnostic reliability. Highlighting future directions, we advocate for continuous multi-stage modeling, real-time adaptive systems grounded in psychological theory, and diversified research covering broader mental disorders and therapeutic approaches, aiming toward more holistic and clinically integrated psychotherapy LLMs systems."
+ },
+ {
+  "id": "2312.15185",
+  "title": "emotion2vec: Self-Supervised Pre-Training for Speech Emotion Representation",
+  "authors": [
+   "Ziyang Ma",
+   "Zhisheng Zheng",
+   "Jiaxin Ye",
+   "Jinchao Li",
+   "Zhifu Gao",
+   "Shiliang Zhang",
+   "Xie Chen"
+  ],
+  "published": "2023-12-23",
+  "abstract": "We propose emotion2vec, a universal speech emotion representation model. emotion2vec is pre-trained on open-source unlabeled emotion data through self-supervised online distillation, combining utterance-level loss and frame-level loss during pre-training. emotion2vec outperforms state-of-the-art pre-trained universal models and emotion specialist models by only training linear layers for the speech emotion recognition task on the mainstream IEMOCAP dataset. In addition, emotion2vec shows consistent improvements among 10 different languages of speech emotion recognition datasets. emotion2vec also shows excellent results on other emotion tasks, such as song emotion recognition, emotion prediction in conversation, and sentiment analysis. Comparison experiments, ablation experiments, and visualization comprehensively demonstrate the universal capability of the proposed emotion2vec. To the best of our knowledge, emotion2vec is the first universal representation model in various emotion-related tasks, filling a gap in the field."
+ },
+ {
+  "id": "2409.00391",
+  "title": "Density Adaptive Attention-based Speech Network: Enhancing Feature Understanding for Mental Health Disorders",
+  "authors": [
+   "Georgios Ioannides",
+   "Adrian Kieback",
+   "Aman Chadha",
+   "Aaron Elkins"
+  ],
+  "published": "2024-08-31",
+  "abstract": "Speech-based depression detection poses significant challenges for automated detection due to its unique manifestation across individuals and data scarcity. Addressing these challenges, we introduce DAAMAudioCNNLSTM and DAAMAudioTransformer, two parameter efficient and explainable models for audio feature extraction and depression detection. DAAMAudioCNNLSTM features a novel CNN-LSTM framework with multi-head Density Adaptive Attention Mechanism (DAAM), focusing dynamically on informative speech segments. DAAMAudioTransformer, leveraging a transformer encoder in place of the CNN-LSTM architecture, incorporates the same DAAM module for enhanced attention and interpretability. These approaches not only enhance detection robustness and interpretability but also achieve state-of-the-art performance: DAAMAudioCNNLSTM with an F1 macro score of 0.702 and DAAMAudioTransformer with an F1 macro score of 0.72 on the DAIC-WOZ dataset, without reliance on supplementary information such as vowel positions and speaker information during training/validation as in previous approaches. Both models' significant explainability and efficiency in leveraging speech signals for depression detection represent a leap towards more reliable, clinically useful diagnostic tools, promising advancements in speech and mental health care. To foster further research in this domain, we make our code publicly available."
+ },
+ {
+  "id": "2504.03888",
+  "title": "Investigating Affective Use and Emotional Well-being on ChatGPT",
+  "authors": [
+   "Jason Phang",
+   "Michael Lampe",
+   "Lama Ahmad",
+   "Sandhini Agarwal",
+   "Cathy Mengying Fang",
+   "Auren R. Liu",
+   "Valdemar Danry",
+   "Eunhae Lee",
+   "Samantha W. T. Chan",
+   "Pat Pataranutaporn",
+   "Pattie Maes"
+  ],
+  "published": "2025-04-04",
+  "abstract": "As AI chatbots see increased adoption and integration into everyday life, questions have been raised about the potential impact of human-like or anthropomorphic AI on users. In this work, we investigate the extent to which interactions with ChatGPT (with a focus on Advanced Voice Mode) may impact users' emotional well-being, behaviors and experiences through two parallel studies. To study the affective use of AI chatbots, we perform large-scale automated analysis of ChatGPT platform usage in a privacy-preserving manner, analyzing over 3 million conversations for affective cues and surveying over 4,000 users on their perceptions of ChatGPT. To investigate whether there is a relationship between model usage and emotional well-being, we conduct an Institutional Review Board (IRB)-approved randomized controlled trial (RCT) on close to 1,000 participants over 28 days, examining changes in their emotional well-being as they interact with ChatGPT under different experimental settings. In both on-platform data analysis and the RCT, we observe that very high usage correlates with increased self-reported indicators of dependence. From our RCT, we find that the impact of voice-based interactions on emotional well-being to be highly nuanced, and influenced by factors such as the user's initial emotional state and total usage duration. Overall, our analysis reveals that a small number of users are responsible for a disproportionate share of the most affective cues."
+ },
+ {
+  "id": "2505.15957",
+  "title": "Towards Holistic Evaluation of Large Audio-Language Models: A Comprehensive Survey",
+  "authors": [
+   "Chih-Kai Yang",
+   "Neo S. Ho",
+   "Hung-yi Lee"
+  ],
+  "published": "2025-05-21",
+  "abstract": "With advancements in large audio-language models (LALMs), which enhance large language models (LLMs) with auditory capabilities, these models are expected to demonstrate universal proficiency across various auditory tasks. While numerous benchmarks have emerged to assess LALMs' performance, they remain fragmented and lack a structured taxonomy. To bridge this gap, we conduct a comprehensive survey and propose a systematic taxonomy for LALM evaluations, categorizing them into four dimensions based on their objectives: (1) General Auditory Awareness and Processing, (2) Knowledge and Reasoning, (3) Dialogue-oriented Ability, and (4) Fairness, Safety, and Trustworthiness. We provide detailed overviews within each category and highlight challenges in this field, offering insights into promising future directions. To the best of our knowledge, this is the first survey specifically focused on the evaluations of LALMs, providing clear guidelines for the community. We will release the collection of the surveyed papers and actively maintain it to support ongoing advancements in the field."
+ },
+ {
+  "id": "2606.31730",
+  "title": "A Fair and Transparent Framework for Speech-Based Depression Detection: Balancing Interpretability and Performance",
+  "authors": [
+   "Mariel Estevez",
+   "Alfonso Ortega",
+   "Antonio Miguel",
+   "Eduardo Lleida"
+  ],
+  "published": "2026-06-30",
+  "abstract": "While speech provides rich, non-invasive biomarkers for mental-health assessment, clinical adoption is limited by opaque models and potential demographic bias. In this work we propose a methodological framework to evaluate robustness and interpretability for automated depression detection on the extended DAIC-WOZ dataset using low-complexity machine learning baselines (RF, SVM, and MLP) chosen to mitigate overfitting and enhance generalization in combination with human-understandable acoustic features (MFCCs, eGeMAPS). To balance accuracy with clinical trust, we leverage explainability methods (LIME and SHAP) for feature selection, validating our findings with statistical significance tests and demographic fairness analyses to mitigate spurious, artifact-driven correlations. Empirical results demonstrate that an optimized subset of explainable AI (XAI)-selected features combined with an MLP architecture achieves a state-of-the-art test accuracy of 82\\%. Ultimately, this work provides a transparent framework for robust and ethical assistive technologies that can be applied to any other binary task."
+ },
+ {
+  "id": "2609.26054",
+  "title": "Benchmarking Open-Source Speech Emotion Recognition in Naturalistic Mandarin Spine Clinic Consultations: A Pilot Validation Study",
+  "authors": [
+   "Tsz Yuet Yeung",
+   "Zonglin He",
+   "Dong Chen",
+   "Huili Peng",
+   "Huiren Tao",
+   "Kenneth MC Cheung"
+  ],
+  "published": "2026-08-24",
+  "abstract": "Speech emotion recognition (SER) may enable passive affect monitoring in clinical encounters, but most systems are validated on acted laboratory speech rather than naturalistic Mandarin outpatient consultations. We benchmarked three open-source SER models (emotion2vec+, SenseVoice, FunASR) against a researcher-consensus reference in naturalistic spine-clinic speech, assessing minority-state detection under class imbalance. In a retrospective analysis of prospectively collected single-center recordings, audio was loudness-normalized and only conversations among patients, family members, and clinicians were retained. Sixty-five utterances (5-50 s; one per participant; 31 patients, 34 family members) were labeled by six calibrated annotators into six categories (Happy, Sad, Fear, Anger, Neutral, Surprised). Consensus used majority vote with Fleiss kappa filtering and clinician adjudication for low-agreement segments. Metrics included unweighted accuracy (UA), macro-average per-class accuracy, class- and sample-level weighted accuracy (WA), and F1 with bootstrap 95% CIs. Labels were imbalanced (Neutral 58.5%); median Fleiss kappa was 0.230 (IQR 0.134-0.519). SenseVoice and FunASR achieved UA 61.5% (95% CI 49.2-73.8%), macro-average per-class accuracy 87.2%, class-level WA 92.5%, and sample-level WA 24.6%. emotion2vec+ yielded UA 55.4% (95% CI 42.5-67.7%) and macro-average per-class accuracy 85.1%, with class-level WA 90.6% and sample-level WA 24.2%. Despite high inter-model agreement (90.8%), all models had near-zero recall for Sad, Fear, Anger, and Surprised. In this pilot, majority-class accuracy was misleading: SER poorly detected minority emotions against a noisy naturalistic reference. Clinical deployment readiness cannot be inferred from acted-corpus benchmarks without domain adaptation, multimodal modeling, stronger reference standards, and outcome validation."
+ },
+ {
+  "id": "2503.17473",
+  "title": "How AI and Human Behaviors Shape Psychosocial Effects of Extended Chatbot Use",
+  "authors": [
+   "Cathy Mengying Fang",
+   "Auren R. Liu",
+   "Valdemar Danry",
+   "Eunhae Lee",
+   "Samantha W. T. Chan",
+   "Pat Pataranutaporn",
+   "Pattie Maes",
+   "Jason Phang",
+   "Michael Lampe",
+   "Lama Ahmad",
+   "Sandhini Agarwal"
+  ],
+  "published": "2025-03-21",
+  "abstract": "As people increasingly seek emotional support and companionship from AI chatbots, how such interactions affect well-being remains unclear. Prior studies have largely examined brief exposures in a single modality. We conducted a four-week randomized controlled trial (n = 981, >300,000 messages) crossing three interaction modes (text, neutral voice, engaging voice) with three conversation types (open-ended, non-personal, personal) and measured four psychosocial outcomes: loneliness, real-world socialization, emotional dependence on AI, and problematic AI use. Experimental conditions did not differ significantly on any outcome. Equivalence tests showed that any effects on loneliness and socialization were negligible. Instead, participants who voluntarily used the chatbot more---regardless of assigned condition---reported slightly worse outcomes on all four measures. Controlling for baseline levels, higher loneliness was associated with pre-existing user characteristics such as lower self-esteem and higher attachment anxiety, whereas higher emotional dependence and problematic use were associated with users perceiving the chatbot to be more empathetic, friendly, and human-like. In the conversations, emotionally engaged exchanges co-occurred with loneliness, and attributing human qualities to the chatbot co-occurred with emotional dependence. These findings suggest that how much people use a chatbot, how they see it, and what their conversations contain may help identify users at risk."
+ },
+ {
+  "id": "2407.06125",
+  "title": "Depression Detection and Analysis using Large Language Models on Textual and Audio-Visual Modalities",
+  "authors": [
+   "Chayan Tank",
+   "Sarthak Pol",
+   "Vinayak Katoch",
+   "Shaina Mehta",
+   "Avinash Anand",
+   "Rajiv Ratn Shah"
+  ],
+  "published": "2024-07-08",
+  "abstract": "Depression has proven to be a significant public health issue, profoundly affecting the psychological well-being of individuals. If it remains undiagnosed, depression can lead to severe health issues, which can manifest physically and even lead to suicide. Generally, Diagnosing depression or any other mental disorder involves conducting semi-structured interviews alongside supplementary questionnaires, including variants of the Patient Health Questionnaire (PHQ) by Clinicians and mental health professionals. This approach places significant reliance on the experience and judgment of trained physicians, making the diagnosis susceptible to personal biases. Given that the underlying mechanisms causing depression are still being actively researched, physicians often face challenges in diagnosing and treating the condition, particularly in its early stages of clinical presentation. Recently, significant strides have been made in Artificial neural computing to solve problems involving text, image, and speech in various domains. Our analysis has aimed to leverage these state-of-the-art (SOTA) models in our experiments to achieve optimal outcomes leveraging multiple modalities. The experiments were performed on the Extended Distress Analysis Interview Corpus Wizard of Oz dataset (E-DAIC) corpus presented in the Audio/Visual Emotion Challenge (AVEC) 2019 Challenge. The proposed solutions demonstrate better results achieved by Proprietary and Open-source Large Language Models (LLMs), which achieved a Root Mean Square Error (RMSE) score of 3.98 on Textual Modality, beating the AVEC 2019 challenge baseline results and current SOTA regression analysis architectures. Additionally, the proposed solution achieved an accuracy of 71.43% in the classification task. The paper also includes a novel audio-visual multi-modal network that predicts PHQ-8 scores with an RMSE of 6.51."
+ },
+ {
+  "id": "2312.06281",
+  "title": "EQ-Bench: An Emotional Intelligence Benchmark for Large Language Models",
+  "authors": [
+   "Samuel J. Paech"
+  ],
+  "published": "2023-12-11",
+  "abstract": "We introduce EQ-Bench, a novel benchmark designed to evaluate aspects of emotional intelligence in Large Language Models (LLMs). We assess the ability of LLMs to understand complex emotions and social interactions by asking them to predict the intensity of emotional states of characters in a dialogue. The benchmark is able to discriminate effectively between a wide range of models. We find that EQ-Bench correlates strongly with comprehensive multi-domain benchmarks like MMLU (Hendrycks et al., 2020) (r=0.97), indicating that we may be capturing similar aspects of broad intelligence. Our benchmark produces highly repeatable results using a set of 60 English-language questions. We also provide open-source code for an automated benchmarking pipeline at https://github.com/EQ-bench/EQ-Bench and a leaderboard at https://eqbench.com"
+ },
+ {
+  "id": "2511.04914",
+  "title": "MERaLiON-SER: Robust Speech Emotion Recognition Model for English and SEA Languages",
+  "authors": [
+   "Hardik B. Sailor",
+   "Aw Ai Ti",
+   "Chen Fang Yih Nancy",
+   "Chiu Ying Lay",
+   "Ding Yang",
+   "He Yingxu",
+   "Jiang Ridong",
+   "Li Jingtao",
+   "Liao Jingyi",
+   "Liu Zhuohan",
+   "Lu Yanfeng",
+   "Ma Yi",
+   "Manas Gupta",
+   "Muhammad Huzaifah Bin Md Shahrin",
+   "Nabilah Binte Md Johan",
+   "Nattadaporn Lertcheva",
+   "Pan Chunlei",
+   "Pham Minh Duc",
+   "Siti Maryam Binte Ahmad Subaidi",
+   "Siti Umairah Binte Mohammad Salleh",
+   "Sun Shuo",
+   "Tarun Kumar Vangani",
+   "Wang Qiongqiong",
+   "Won Cheng Yi Lewis",
+   "Wong Heng Meng Jeremy",
+   "Wu Jinyang",
+   "Zhang Huayun",
+   "Zhang Longyin",
+   "Zou Xunlong"
+  ],
+  "published": "2025-11-07",
+  "abstract": "We present MERaLiON-SER, a robust speech emotion recognition model designed for English and Southeast Asian languages. The model is trained using a hybrid objective combining weighted categorical cross-entropy and Concordance Correlation Coefficient (CCC) losses for joint discrete and dimensional emotion modelling. This dual approach enables the model to capture both the distinct categories of emotion (like happy or angry) and the fine-grained, such as arousal (intensity), valence (positivity/negativity), and dominance (sense of control), leading to a more comprehensive and robust representation of human affect. Extensive evaluations across multilingual Singaporean languages (English, Chinese, Malay, and Tamil ) and other public benchmarks show that MERaLiON-SER consistently surpasses both open-source speech encoders and large Audio-LLMs. These results underscore the importance of specialised speech-only models for accurate paralinguistic understanding and cross-lingual generalisation. Furthermore, the proposed framework provides a foundation for integrating emotion-aware perception into future agentic audio systems, enabling more empathetic and contextually adaptive multimodal reasoning."
+ },
+ {
+  "id": "2507.00693",
+  "title": "Leveraging Large Language Models for Spontaneous Speech-Based Suicide Risk Detection",
+  "authors": [
+   "Yifan Gao",
+   "Jiao Fu",
+   "Long Guo",
+   "Hong Liu"
+  ],
+  "published": "2025-07-01",
+  "abstract": "Early identification of suicide risk is crucial for preventing suicidal behaviors. As a result, the identification and study of patterns and markers related to suicide risk have become a key focus of current research. In this paper, we present the results of our work in the 1st SpeechWellness Challenge (SW1), which aims to explore speech as a non-invasive and easily accessible mental health indicator for identifying adolescents at risk of suicide.Our approach leverages large language model (LLM) as the primary tool for feature extraction, alongside conventional acoustic and semantic features. The proposed method achieves an accuracy of 74\\% on the test set, ranking first in the SW1 challenge. These findings demonstrate the potential of LLM-based methods for analyzing speech in the context of suicide risk assessment."
+ },
+ {
+  "id": "2508.12022",
+  "title": "AI Models for Depressive Disorder Detection and Diagnosis: A Review",
+  "authors": [
+   "Dorsa Macky Aleagha",
+   "Payam Zohari",
+   "Mostafa Haghir Chehreghani"
+  ],
+  "published": "2025-08-16",
+  "abstract": "Major Depressive Disorder is one of the leading causes of disability worldwide, yet its diagnosis still depends largely on subjective clinical assessments. Integrating Artificial Intelligence (AI) holds promise for developing objective, scalable, and timely diagnostic tools. In this paper, we present a comprehensive survey of state-of-the-art AI methods for depression detection and diagnosis, based on a systematic review of 55 key studies. We introduce a novel hierarchical taxonomy that structures the field by primary clinical task (diagnosis vs. prediction), data modality (text, speech, neuroimaging, multimodal), and computational model class (e.g., graph neural networks, large language models, hybrid approaches). Our in-depth analysis reveals three major trends: the predominance of graph neural networks for modeling brain connectivity, the rise of large language models for linguistic and conversational data, and an emerging focus on multimodal fusion, explainability, and algorithmic fairness. Alongside methodological insights, we provide an overview of prominent public datasets and standard evaluation metrics as a practical guide for researchers. By synthesizing current advances and highlighting open challenges, this survey offers a comprehensive roadmap for future innovation in computational psychiatry."
+ },
+ {
+  "id": "2602.15578",
+  "title": "Clinically Inspired Symptom-Guided Depression Detection from Emotion-Aware Speech Representations",
+  "authors": [
+   "Chaithra Nerella",
+   "Chiranjeevi Yarra"
+  ],
+  "published": "2026-02-17",
+  "abstract": "Depression manifests through a diverse set of symptoms such as sleep disturbance, loss of interest, and concentration difficulties. However, most existing works treat depression prediction either as a binary label or an overall severity score without explicitly modeling symptom-specific information. This limits their ability to provide symptom-level analysis relevant to clinical screening. To address this, we propose a symptom-specific and clinically inspired framework for depression severity estimation from speech. Our approach uses a symptom-guided cross-attention mechanism that aligns PHQ-8 questionnaire items with emotion-aware speech representations to identify which segments of a participant's speech are more important to each symptom. To account for differences in how symptoms are expressed over time, we introduce a learnable symptom-specific parameter that adaptively controls the sharpness of attention distributions. Our results on EDAIC, a standard clinical-style dataset, demonstrate improved performance outperforming prior works. Further, analyzing the attention distributions showed that higher attention is assigned to utterances containing cues related to multiple depressive symptoms, highlighting the interpretability of our approach. These findings outline the importance of symptom-guided and emotion-aware modeling for speech-based depression screening."
+ },
+ {
+  "id": "2502.10950",
+  "title": "SpeechT-RAG: Reliable Depression Detection in LLMs with Retrieval-Augmented Generation Using Speech Timing Information",
+  "authors": [
+   "Xiangyu Zhang",
+   "Hexin Liu",
+   "Qiquan Zhang",
+   "Beena Ahmed",
+   "Julien Epps"
+  ],
+  "published": "2025-02-16",
+  "abstract": "Large Language Models (LLMs) have been increasingly adopted for health-related tasks, yet their performance in depression detection remains limited when relying solely on text input. While Retrieval-Augmented Generation (RAG) typically enhances LLM capabilities, our experiments indicate that traditional text-based RAG systems struggle to significantly improve depression detection accuracy. This challenge stems partly from the rich depression-relevant information encoded in acoustic speech patterns information that current text-only approaches fail to capture effectively. To address this limitation, we conduct a systematic analysis of temporal speech patterns, comparing healthy individuals with those experiencing depression. Based on our findings, we introduce Speech Timing-based Retrieval-Augmented Generation, SpeechT-RAG, a novel system that leverages speech timing features for both accurate depression detection and reliable confidence estimation. This integrated approach not only outperforms traditional text-based RAG systems in detection accuracy but also enhances uncertainty quantification through a confidence scoring mechanism that naturally extends from the same temporal features. Our unified framework achieves comparable results to fine-tuned LLMs without additional training while simultaneously addressing the fundamental requirements for both accuracy and trustworthiness in mental health assessment."
+ },
+ {
+  "id": "2510.08593",
+  "title": "Hierarchical Self-Supervised Representation Learning for Depression Detection from Speech",
+  "authors": [
+   "Yuxin Li",
+   "Eng Siong Chng",
+   "Cuntai Guan"
+  ],
+  "published": "2025-10-05",
+  "abstract": "Speech-based depression detection (SDD) has emerged as a non-invasive and scalable alternative to conventional clinical assessments. However, existing methods still struggle to capture robust depression-related speech characteristics, which are sparse and heterogeneous. Although pretrained self-supervised learning (SSL) models provide rich representations, most recent SDD studies extract features from a single layer of the pretrained SSL model for the downstream classifier. This practice overlooks the complementary roles of low-level acoustic features and high-level semantic information inherently encoded in different SSL model layers. To explicitly model interactions between acoustic and semantic representations within an utterance, we propose a hierarchical adaptive representation encoder with prior knowledge that disengages and re-aligns acoustic and semantic information through asymmetric cross-attention, enabling fine-grained acoustic patterns to be interpreted in semantic context. In addition, a Connectionist Temporal Classification (CTC) objective is applied as auxiliary supervision to handle the irregular temporal distribution of depressive characteristics without requiring frame-level annotations. Experiments on DAIC-WOZ and MODMA demonstrate that HAREN-CTC consistently outperforms existing methods under both performance upper-bound evaluation and generalization evaluation settings, achieving Macro F1 scores of 0.81 and 0.82 respectively in upper-bound evaluation, and maintaining superior performance with statistically significant improvements in precision and AUC under rigorous cross-validation. These findings suggest that modeling hierarchical acoustic-semantic interactions better reflects how depressive characteristics manifest in natural speech, enabling scalable and objective depression assessment."
+ },
+ {
+  "id": "2505.13069",
+  "title": "Suicide Risk Assessment Using Multimodal Speech Features: A Study on the SW1 Challenge Dataset",
+  "authors": [
+   "Ambre Marie",
+   "Ilias Maoudj",
+   "Guillaume Dardenne",
+   "Gwenol\u00e9 Quellec"
+  ],
+  "published": "2025-05-19",
+  "abstract": "The 1st SpeechWellness Challenge conveys the need for speech-based suicide risk assessment in adolescents. This study investigates a multimodal approach for this challenge, integrating automatic transcription with WhisperX, linguistic embeddings from Chinese RoBERTa, and audio embeddings from WavLM. Additionally, handcrafted acoustic features -- including MFCCs, spectral contrast, and pitch-related statistics -- were incorporated. We explored three fusion strategies: early concatenation, modality-specific processing, and weighted attention with mixup regularization. Results show that weighted attention provided the best generalization, achieving 69% accuracy on the development set, though a performance gap between development and test sets highlights generalization challenges. Our findings, strictly tied to the MINI-KID framework, emphasize the importance of refining embedding representations and fusion mechanisms to enhance classification reliability."
+ },
+ {
+  "id": "2505.18195",
+  "title": "Acoustic and Machine Learning Methods for Speech-Based Suicide Risk Assessment: A Systematic Review",
+  "authors": [
+   "Ambre Marie",
+   "Marine Garnier",
+   "Thomas Bertin",
+   "Laura Machart",
+   "Guillaume Dardenne",
+   "Gwenol\u00e9 Quellec",
+   "Sofian Berrouiguet"
+  ],
+  "published": "2025-05-20",
+  "abstract": "Suicide remains a public health challenge, necessitating improved detection methods to facilitate timely intervention and treatment. This systematic review evaluates the role of Artificial Intelligence (AI) and Machine Learning (ML) in assessing suicide risk through acoustic analysis of speech. Following PRISMA guidelines, we analyzed 33 articles selected from PubMed, Cochrane, Scopus, and Web of Science databases. The last search was conducted in February 2025. Risk of bias was assessed using the PROBAST tool. Studies analyzing acoustic features between individuals at risk of suicide (RS) and those not at risk (NRS) were included, while studies lacking acoustic data, a suicide-related focus, or sufficient methodological details were excluded. Sample sizes varied widely and were reported in terms of participants or speech segments, depending on the study. Results were synthesized narratively based on acoustic features and classifier performance. Findings consistently showed significant acoustic feature variations between RS and NRS populations, particularly involving jitter, fundamental frequency (F0), Mel-frequency cepstral coefficients (MFCC), and power spectral density (PSD). Classifier performance varied based on algorithms, modalities, and speech elicitation methods, with multimodal approaches integrating acoustic, linguistic, and metadata features demonstrating superior performance. Among the 29 classifier-based studies, reported AUC values ranged from 0.62 to 0.985 and accuracies from 60% to 99.85%. Most datasets were imbalanced in favor of NRS, and performance metrics were rarely reported separately by group, limiting clear identification of direction of effect."
+ },
+ {
+  "id": "2412.10417",
+  "title": "Leveraging Audio and Text Modalities in Mental Health: A Study of LLMs Performance",
+  "authors": [
+   "Abdelrahman A. Ali",
+   "Aya E. Fouda",
+   "Radwa J. Hanafy",
+   "Mohammed E. Fouda"
+  ],
+  "published": "2024-12-09",
+  "abstract": "Mental health disorders are increasingly prevalent worldwide, creating an urgent need for innovative tools to support early diagnosis and intervention. This study explores the potential of Large Language Models (LLMs) in multimodal mental health diagnostics, specifically for detecting depression and Post Traumatic Stress Disorder through text and audio modalities. Using the E-DAIC dataset, we compare text and audio modalities to investigate whether LLMs can perform equally well or better with audio inputs. We further examine the integration of both modalities to determine if this can enhance diagnostic accuracy, which generally results in improved performance metrics. Our analysis specifically utilizes custom-formulated metrics; Modal Superiority Score and Disagreement Resolvement Score to evaluate how combined modalities influence model performance. The Gemini 1.5 Pro model achieves the highest scores in binary depression classification when using the combined modality, with an F1 score of 0.67 and a Balanced Accuracy (BA) of 77.4%, assessed across the full dataset. These results represent an increase of 3.1% over its performance with the text modality and 2.7% over the audio modality, highlighting the effectiveness of integrating modalities to enhance diagnostic accuracy. Notably, all results are obtained in zero-shot inferring, highlighting the robustness of the models without requiring task-specific fine-tuning. To explore the impact of different configurations on model performance, we conduct binary, severity, and multiclass tasks using both zero-shot and few-shot prompts, examining the effects of prompt variations on performance. The results reveal that models such as Gemini 1.5 Pro in text and audio modalities, and GPT-4o mini in the text modality, often surpass other models in balanced accuracy and F1 scores across multiple tasks."
+ },
+ {
+  "id": "2603.08936",
+  "title": "VoxEmo: Benchmarking Speech Emotion Recognition with Speech LLMs",
+  "authors": [
+   "Hezhao Zhang",
+   "Huang-Cheng Chou",
+   "Shrikanth Narayanan",
+   "Thomas Hain"
+  ],
+  "published": "2026-03-09",
+  "abstract": "Speech Large Language Models (LLMs) show great promise for speech emotion recognition (SER) via generative interfaces. However, shifting from closed-set classification to open text generation introduces zero-shot stochasticity, making evaluation highly sensitive to prompts. Additionally, conventional speech LLMs benchmarks overlook the inherent ambiguity of human emotion. Hence, we present VoxEmo, a comprehensive SER benchmark encompassing 35 emotion corpora across 15 languages for Speech LLMs. VoxEmo provides a standardized toolkit featuring varying prompt complexities, from direct classification to paralinguistic reasoning. To reflect real-world perception/application, we introduce a distribution-aware soft-label protocol and a prompt-ensemble strategy that emulates annotator disagreement. Experiments reveal that while zero-shot speech LLMs trail supervised baselines in hard-label accuracy, they uniquely align with human subjective distributions."
+ },
+ {
+  "id": "2402.12071",
+  "title": "EmoBench: Evaluating the Emotional Intelligence of Large Language Models",
+  "authors": [
+   "Sahand Sabour",
+   "Siyang Liu",
+   "Zheyuan Zhang",
+   "June M. Liu",
+   "Jinfeng Zhou",
+   "Alvionna S. Sunaryo",
+   "Juanzi Li",
+   "Tatia M. C. Lee",
+   "Rada Mihalcea",
+   "Minlie Huang"
+  ],
+  "published": "2024-02-19",
+  "abstract": "Recent advances in Large Language Models (LLMs) have highlighted the need for robust, comprehensive, and challenging benchmarks. Yet, research on evaluating their Emotional Intelligence (EI) is considerably limited. Existing benchmarks have two major shortcomings: first, they mainly focus on emotion recognition, neglecting essential EI capabilities such as emotion regulation and thought facilitation through emotion understanding; second, they are primarily constructed from existing datasets, which include frequent patterns, explicit information, and annotation errors, leading to unreliable evaluation. We propose EmoBench, a benchmark that draws upon established psychological theories and proposes a comprehensive definition for machine EI, including Emotional Understanding and Emotional Application. EmoBench includes a set of 400 hand-crafted questions in English and Chinese, which are meticulously designed to require thorough reasoning and understanding. Our findings reveal a considerable gap between the EI of existing LLMs and the average human, highlighting a promising direction for future research. Our code and data are publicly available at https://github.com/Sahandfer/EmoBench."
+ },
+ {
+  "id": "2509.24322",
+  "title": "Multimodal Large Language Models Meet Multimodal Emotion Recognition and Reasoning: A Survey",
+  "authors": [
+   "Yuntao Shou",
+   "Tao Meng",
+   "Wei Ai",
+   "Keqin Li"
+  ],
+  "published": "2025-09-29",
+  "abstract": "In recent years, large language models (LLMs) have driven major advances in language understanding, marking a significant step toward artificial general intelligence (AGI). With increasing demands for higher-level semantics and cross-modal fusion, multimodal large language models (MLLMs) have emerged, integrating diverse information sources (e.g., text, vision, and audio) to enhance modeling and reasoning in complex scenarios. In AI for Science, multimodal emotion recognition and reasoning has become a rapidly growing frontier. While LLMs and MLLMs have achieved notable progress in this area, the field still lacks a systematic review that consolidates recent developments. To address this gap, this paper provides a comprehensive survey of LLMs and MLLMs for emotion recognition and reasoning, covering model architectures, datasets, and performance benchmarks. We further highlight key challenges and outline future research directions, aiming to offer researchers both an authoritative reference and practical insights for advancing this domain. To the best of our knowledge, this paper is the first attempt to comprehensively survey the intersection of MLLMs with multimodal emotion recognition and reasoning. The summary of existing methods mentioned is in our Github: \\href{https://github.com/yuntaoshou/Awesome-Emotion-Reasoning}{https://github.com/yuntaoshou/Awesome-Emotion-Reasoning}."
+ },
+ {
+  "id": "2407.16804",
+  "title": "Multimodal Machine Learning in Mental Health: A Survey of Data, Algorithms, and Challenges",
+  "authors": [
+   "Zahraa Al Sahili",
+   "Ioannis Patras",
+   "Matthew Purver"
+  ],
+  "published": "2024-07-23",
+  "abstract": "Multimodal machine learning (MML) is rapidly reshaping the way mental-health disorders are detected, characterized, and longitudinally monitored. Whereas early studies relied on isolated data streams -- such as speech, text, or wearable signals -- recent research has converged on architectures that integrate heterogeneous modalities to capture the rich, complex signatures of psychiatric conditions. This survey provides the first comprehensive, clinically grounded synthesis of MML for mental health. We (i) catalog 26 public datasets spanning audio, visual, physiological signals, and text modalities; (ii) systematically compare transformer, graph, and hybrid-based fusion strategies across 28 models, highlighting trends in representation learning and cross-modal alignment. Beyond summarizing current capabilities, we interrogate open challenges: data governance and privacy, demographic and intersectional fairness, evaluation explainability, and the complexity of mental health disorders in multimodal settings. By bridging methodological innovation with psychiatric utility, this survey aims to orient both ML researchers and mental-health practitioners toward the next generation of trustworthy, multimodal decision-support systems."
+ },
+ {
+  "id": "2506.09827",
+  "title": "EmoNet-Voice: A Fine-Grained, Expert-Verified Benchmark for Speech Emotion Detection",
+  "authors": [
+   "Christoph Schuhmann",
+   "Robert Kaczmarczyk",
+   "Gollam Rabby",
+   "Felix Friedrich",
+   "Maurice Kraus",
+   "Kourosh Nadi",
+   "Huu Nguyen",
+   "Kristian Kersting",
+   "S\u00f6ren Auer"
+  ],
+  "published": "2025-06-11",
+  "abstract": "Speech emotion recognition (SER) systems are constrained by existing datasets that typically cover only 6-10 basic emotions, lack scale and diversity, and face ethical challenges when collecting sensitive emotional states. We introduce EMONET-VOICE, a comprehensive resource addressing these limitations through two components: (1) EmoNet-Voice Big, a 5,000-hour multilingual pre-training dataset spanning 40 fine-grained emotion categories across 11 voices and 4 languages, and (2) EmoNet-Voice Bench, a rigorously validated benchmark of 4,7k samples with unanimous expert consensus on emotion presence and intensity levels. Using state-of-the-art synthetic voice generation, our privacy-preserving approach enables ethical inclusion of sensitive emotions (e.g., pain, shame) while maintaining controlled experimental conditions. Each sample underwent validation by three psychology experts. We demonstrate that our Empathic Insight models trained on our synthetic data achieve strong real-world dataset generalization, as tested on EmoDB and RAVDESS. Furthermore, our comprehensive evaluation reveals that while high-arousal emotions (e.g., anger: 95% accuracy) are readily detected, the benchmark successfully exposes the difficulty of distinguishing perceptually similar emotions (e.g., sadness vs. distress: 63% discrimination), providing quantifiable metrics for advancing nuanced emotion AI. EMONET-VOICE establishes a new paradigm for large-scale, ethically-sourced, fine-grained SER research."
+ },
+ {
+  "id": "2504.02800",
+  "title": "Survey and Experiments on Mental Disorder Detection via Social Media: From Large Language Models and RAG to Agents",
+  "authors": [
+   "Zhuohan Ge",
+   "Darian Li",
+   "Yubo Wang",
+   "Nicole Hu",
+   "Xinyi Zhu",
+   "Haoyang Li",
+   "Xin Zhang",
+   "Mingtao Zhang",
+   "Shihao Qi",
+   "Yuming Xu",
+   "Han Shi",
+   "Chen Jason Zhang",
+   "Qing Li"
+  ],
+  "published": "2025-04-03",
+  "abstract": "Mental disorders represent a critical global health challenge, and social media is increasingly viewed as a vital resource for real-time digital phenotyping and intervention. To leverage this data, large language models (LLMs) have been introduced, offering stronger semantic understanding and reasoning than traditional deep learning, thereby enhancing the explainability of detection results. Despite the growing prominence of LLMs in this field, there is a scarcity of scholarly works that systematically synthesize how advanced enhancement techniques, specifically Retrieval-Augmented Generation (RAG) and Agentic systems, can be utilized to address these reliability and reasoning limitations. Here, we systematically survey the evolving landscape of LLM-based methods for social media mental disorder analysis, spanning standard pre-trained language models, RAG to mitigate hallucinations and contextual gaps, and agentic systems for autonomous reasoning and multi-step intervention. We organize existing work by technical paradigm and clinical target, extending beyond common internalizing disorders to include psychotic disorders and externalizing behaviors. Additionally, the paper comprehensively evaluates the performance of LLMs, including the impact of RAG, across various tasks. This work establishes a unified benchmark for the field, paving the way for the development of trustworthy, autonomous AI systems that can deliver precise and explainable mental health support."
+ },
+ {
+  "id": "2605.09908",
+  "title": "Voice Biomarkers for Depression and Anxiety",
+  "authors": [
+   "Oleksii Abramenko",
+   "Noah D. Stein",
+   "Colin Vaz"
+  ],
+  "published": "2026-05-11",
+  "abstract": "Current approaches to detecting depression and anxiety from speech primarily rely on machine learning techniques that utilize hand-engineered paralinguistic features and related acoustic descriptors derived from time- and frequency-domain representations of speech signals. Applying deep learning methods directly to raw speech signals has the potential to produce biomarker representations with substantially greater predictive power. However, these approaches typically require large volumes of carefully annotated data to learn robust and clinically meaningful representations of the underlying biomarkers. In this paper, we describe our efforts toward developing a deep learning model trained on a large-scale proprietary dataset comprising ~65,000 utterances collected from more than 23,000 subjects representative of relevant United States demographics. We present the techniques employed and analyze their impact on model performance. Our results demonstrate that the proposed models can extract content-agnostic biomarker information, which, when combined with lexical features extracted from audio, yields improved predictive performance in production settings. Our models are evaluated on ~5000 unique subjects and achieve performance of 71% in terms of sensitivity and specificity. To foster further research in mental health assessment from speech, we release the best-performing model described in this paper on HuggingFace."
+ },
+ {
+  "id": "2508.09809",
+  "title": "A Comprehensive Review of Datasets for Clinical Mental Health AI Systems",
+  "authors": [
+   "Aishik Mandal",
+   "Prottay Kumar Adhikary",
+   "Hiba Arnaout",
+   "Iryna Gurevych",
+   "Tanmoy Chakraborty"
+  ],
+  "published": "2025-08-13",
+  "abstract": "Mental health disorders are rising worldwide. However, the availability of trained clinicians has not scaled proportionally, leaving many people without adequate or timely support. To bridge this gap, recent studies have shown the promise of Artificial Intelligence (AI) to assist mental health diagnosis, monitoring, and intervention. However, the development of efficient, reliable, and ethical AI to assist clinicians is heavily dependent on high-quality clinical training datasets. Despite growing interest in data curation for training clinical AI assistants, existing datasets largely remain scattered, under-documented, and often inaccessible, hindering the reproducibility, comparability, and generalizability of AI models developed for clinical mental health care. In this paper, we present the first comprehensive survey of clinical mental health datasets relevant to the training and development of AI-powered clinical assistants. We categorize these datasets by mental disorders (e.g., depression, schizophrenia), data modalities (e.g., text, speech, physiological signals), task types (e.g., diagnosis prediction, symptom severity estimation, intervention generation), accessibility (public, restricted or private), and sociocultural context (e.g., language and cultural background). Along with these, we also investigate synthetic clinical mental health datasets. Our survey identifies critical gaps such as a lack of longitudinal data, limited cultural and linguistic representation, inconsistent collection and annotation standards, and a lack of modalities in synthetic data. We conclude by outlining key challenges in curating and standardizing future datasets and provide actionable recommendations to facilitate the development of more robust, generalizable, and equitable mental health AI systems."
+ },
+ {
+  "id": "2605.20266",
+  "title": "A Survey of Large Audio Language Models: Generalization, Trustworthiness, and Outlook",
+  "authors": [
+   "Kaiwen Luo",
+   "Zhenhong Zhou",
+   "Leyan Wang",
+   "Liang Lin",
+   "Tianyu Shao",
+   "Yuanhe Zhang",
+   "Yang Xiao",
+   "Yuxuan Li",
+   "Miao Yu",
+   "Kailin Lyu",
+   "Jiaming Zhang",
+   "Li Sun",
+   "Songze Li",
+   "Yueming Wu",
+   "Ting Dang",
+   "Xiaojun Jia",
+   "Dongrui Liu",
+   "Kai Li",
+   "Rohan Kumar Das",
+   "Siyuan Liang",
+   "Xinfeng Li",
+   "Qiankun Li",
+   "Jing Chen",
+   "Xingjun Ma",
+   "Kun Wang",
+   "Junhao Dong",
+   "Deqing Zou",
+   "Yu Cheng",
+   "Xia Hu",
+   "Zhigang Zeng",
+   "Sen Su",
+   "Yang Liu",
+   "Yu-Gang Jiang",
+   "Philip S. Yu",
+   "Yew-Soon Ong"
+  ],
+  "published": "2026-05-18",
+  "abstract": "Advances in Large Language Models (LLMs) have paved the way for Multimodal Large Language Models (MLLMs). Among these, Large Audio Language Models (LALMs) are essential for realizing universal auditory intelligence. Despite their remarkable performance, the escalation of LALMs' capabilities has significantly outpaced the development of systemic frameworks to ensure their trustworthiness. This survey provides a comprehensive investigation into the endogenous mechanisms of LALMs, detailing the architectural innovations and alignment algorithms that facilitate emergent reasoning. Specifically, we analyze how the transition to unified end-to-end frameworks and the integration of continuous acoustic signals expand the attack surface. To rigorously evaluate the risks within these paradigms, we establish a comprehensive taxonomy of trustworthiness, categorizing critical vulnerabilities such as cross-modal jailbreaking, latent acoustic backdoors, and biometric privacy leakage. We review the state-of-the-art LALMs through six analytical pillars: hallucination, robustness, safety, privacy, fairness, and authentication. The pronounced imbalance between a mature offensive landscape and underdeveloped defenses highlights persistent trustworthiness gaps and multidimensional risks in audio-centric intelligence. Finally, we propose a roadmap advocating for ``Defense-in-Depth'' architectures, causal auditory world modeling, and intrinsic representation engineering to support the development of more reliable and trustworthy audio intelligence. Our project has been uploaded to GitHub https://github.com/Kwwwww74/Awesome-Trustworthy-AudioLLMs."
+ }
+]
